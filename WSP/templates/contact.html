@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact &amp; Get A Quote | Water Service Provider</title>
+  <meta name="theme-color" content="#0077c8">
+  <link rel="manifest" href="/static/manifest.json">
+  <link rel="icon" type="image/svg+xml" href="/static/images/icon.svg">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <section class="page-banner">
+    <div class="container">
+      <h1>Contact &amp; Get A Quote</h1>
+      <div class="breadcrumb">
+        <a href="/">Home</a>
+        <span>&gt;</span>
+        <span>Contact</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container about-grid" style="align-items:start;">
+      <div>
+        <div class="section-eyebrow">&#128222; Get In Touch</div>
+        <h2 class="section-title">We Are Ready To Supply Pure Water</h2>
+        <p class="section-lead" style="margin-bottom:26px;">
+          Have a requirement for daily 20L water jars, commercial RO installation, or bulk tanker delivery? Send us a quote request and our team will respond promptly.
+        </p>
+
+        <div class="cards-grid-3" style="grid-template-columns:1fr;gap:16px;">
+          <div class="card" style="padding:20px;display:flex;gap:16px;align-items:center;">
+            <div class="card-icon" style="margin-bottom:0;">&#9993;</div>
+            <div>
+              <h3 style="margin-bottom:2px;font-size:1rem;">Email / Gmail</h3>
+              <p>water.service.provider.com</p>
+            </div>
+          </div>
+          <div class="card" style="padding:20px;display:flex;gap:16px;align-items:center;">
+            <div class="card-icon" style="margin-bottom:0;">&#128222;</div>
+            <div>
+              <h3 style="margin-bottom:2px;font-size:1rem;">Call Office</h3>
+              <p>9637381221</p>
+            </div>
+          </div>
+          <div class="card" style="padding:20px;display:flex;gap:16px;align-items:center;">
+            <div class="card-icon" style="margin-bottom:0;">&#128205;</div>
+            <div>
+              <h3 style="margin-bottom:2px;font-size:1rem;">Purification Plant</h3>
+              <p>MIDC Sector B, Jalgaon, Maharashtra</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card" style="padding:32px;box-shadow:var(--shadow-md);">
+        <h3 style="font-size:1.35rem;margin-bottom:6px;color:var(--navy-900);">Request A Custom Quote</h3>
+        <p style="font-size:0.9rem;color:var(--slate-600);margin-bottom:18px;">Submissions go directly to the Water Service Provider Admin Dashboard.</p>
+        <div class="alert" id="quoteAlert"></div>
+
+        <form id="quoteForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Full Name *</label>
+              <input type="text" id="qName" class="form-control" placeholder="Enter your name" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number *</label>
+              <input type="text" id="qPhone" class="form-control" placeholder="9637381221" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <input type="email" id="qEmail" class="form-control" placeholder="you@example.com">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Service / Product</label>
+              <input type="text" id="qService" class="form-control" value="20L Mineral Water Supply">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Delivery Area &amp; Requirement Details</label>
+            <textarea id="qMsg" class="form-control" rows="4" placeholder="Quantity per day, area/colony, residential or commercial..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Submit Quote Request &rarr;</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Track Customer Quote Request Status -->
+    <div class="container" style="margin-top:44px;">
+      <div class="panel-card" style="padding:28px;">
+        <div class="panel-header">
+          <div>
+            <h2>Check Your Quote Request Status</h2>
+            <p style="font-size:0.88rem;color:var(--slate-600);">Enter your Phone Number or Request ID to see if Admin accepted your request.</p>
+          </div>
+          <form id="trackReqForm" class="search-bar">
+            <input type="text" id="trackQuery" class="form-control" style="width:230px;" placeholder="Phone or Request ID..." required>
+            <button type="submit" class="btn btn-primary btn-sm">Check Status</button>
+          </form>
+        </div>
+        <div class="alert" id="trackAlert"></div>
+        <div id="trackResults" style="display:grid;gap:12px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+  <script src="/static/js/site.js"></script>
+  <script>
+    renderShell("contact");
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("service")) {
+      document.getElementById("qService").value = params.get("service");
+    }
+
+    const qAlert = document.getElementById("quoteAlert");
+    document.getElementById("quoteForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      qAlert.className = "alert";
+      const res = await fetch("/api/quotes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: document.getElementById("qName").value,
+          phone: document.getElementById("qPhone").value,
+          email: document.getElementById("qEmail").value,
+          service: document.getElementById("qService").value,
+          message: document.getElementById("qMsg").value
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) { showAlert(qAlert, data.error || "Failed to submit", true); return; }
+      showAlert(qAlert, data.message, false);
+      e.target.reset();
+    });
+
+    const trackAlert = document.getElementById("trackAlert");
+    document.getElementById("trackReqForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      trackAlert.className = "alert";
+      const q = document.getElementById("trackQuery").value.trim();
+      const res = await fetch(`/api/public/quote-status?q=${encodeURIComponent(q)}`);
+      const data = await res.json();
+      const box = document.getElementById("trackResults");
+      if (!res.ok) {
+        box.innerHTML = "";
+        showAlert(trackAlert, data.error || "Not found", true);
+        return;
+      }
+      box.innerHTML = data.requests.map(r => {
+        const cls = r.status === "Accepted" ? "pill-green" : (r.status === "Rejected" ? "pill-red" : "pill-orange");
+        return `
+          <div class="card" style="padding:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <div>
+              <strong>Request #${r.qid} &mdash; ${r.name}</strong>
+              <div style="font-size:0.86rem;color:var(--slate-600);">${r.service} &bull; Phone: ${r.phone} &bull; ${r.created_at}</div>
+            </div>
+            <span class="pill ${cls}" style="font-size:0.86rem;padding:6px 14px;">${r.status}</span>
+          </div>
+        `;
+      }).join("");
+    });
+  </script>
+</body>
+</html>

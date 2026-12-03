@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products | Water Service Provider</title>
+  <meta name="theme-color" content="#0077c8">
+  <link rel="manifest" href="/static/manifest.json">
+  <link rel="icon" type="image/svg+xml" href="/static/images/icon.svg">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <section class="page-banner">
+    <div class="container">
+      <h1>Our Products</h1>
+      <div class="breadcrumb">
+        <a href="/">Home</a>
+        <span>&gt;</span>
+        <span>Products</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header-center">
+        <div class="section-eyebrow">&#128167; Water &amp; Equipment Catalog</div>
+        <h2 class="section-title">Pure Drinking Water &amp; Filtration Brands</h2>
+        <p class="section-lead">Browse live product availability across all categories directly from our database.</p>
+      </div>
+
+      <div class="filter-tabs" id="catFilters">
+        <button class="filter-tab active" data-cat="all">All Categories</button>
+      </div>
+
+      <div class="cards-grid-4" id="productsGrid">
+        <p style="color:var(--slate-600);">Loading products...</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+  <script src="/static/js/site.js"></script>
+  <script>
+    renderShell("products");
+
+    let allProducts = [];
+
+    function renderProducts(cat) {
+      const grid = document.getElementById("productsGrid");
+      const filtered = cat === "all" ? allProducts : allProducts.filter(p => (p.cat || "").toLowerCase() === cat.toLowerCase());
+      if (!filtered.length) {
+        grid.innerHTML = `<p style="color:var(--slate-600);">No products found in this category.</p>`;
+        return;
+      }
+      grid.innerHTML = filtered.map(p => `
+        <div class="product-card">
+          <div>
+            <span class="pill pill-blue">${p.cat || "General"}</span>
+            <h3 style="margin:12px 0 6px;">${p.name}</h3>
+            <p style="font-size:0.88rem;color:var(--slate-600);">Product ID: #${p.pid} &bull; Available Qty: <strong>${p.qty}</strong></p>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--border);margin-top:8px;">
+              <span class="price-tag">&#8377;${p.price}</span>
+              <span class="pill ${p.status === 'Active' ? 'pill-green' : 'pill-orange'}">${p.status}</span>
+            </div>
+            <a href="/contact?service=${encodeURIComponent(p.name)}" class="btn btn-outline btn-sm" style="width:100%;">Request Supply</a>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    fetch("/api/public/products")
+      .then(r => r.json())
+      .then(data => {
+        allProducts = data.products || [];
+        const filters = document.getElementById("catFilters");
+        (data.categories || []).forEach(c => {
+          const btn = document.createElement("button");
+          btn.className = "filter-tab";
+          btn.dataset.cat = c.name;
+          btn.textContent = c.name;
+          filters.appendChild(btn);
+        });
+        filters.addEventListener("click", e => {
+          if (!e.target.classList.contains("filter-tab")) return;
+          filters.querySelectorAll(".filter-tab").forEach(b => b.classList.remove("active"));
+          e.target.classList.add("active");
+          renderProducts(e.target.dataset.cat);
+        });
+        renderProducts("all");
+      });
+  </script>
+</body>
+</html>

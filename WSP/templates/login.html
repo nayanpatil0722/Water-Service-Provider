@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff &amp; Admin Login | Water Service Provider</title>
+  <meta name="theme-color" content="#0077c8">
+  <link rel="manifest" href="/static/manifest.json">
+  <link rel="icon" type="image/svg+xml" href="/static/images/icon.svg">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <section class="page-banner" style="padding:58px 0;">
+    <div class="container">
+      <h1>WSP Portal Login</h1>
+      <div class="breadcrumb">
+        <a href="/">Home</a>
+        <span>&gt;</span>
+        <span>Login</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft" style="padding:60px 0 88px;">
+    <div class="container" style="max-width:480px;">
+      <div class="panel-card" style="padding:36px;box-shadow:var(--shadow-lg);">
+        <div style="text-align:center;margin-bottom:24px;">
+          <div class="card-icon" style="margin:0 auto 12px;">&#128274;</div>
+          <h2 style="font-size:1.5rem;color:var(--navy-900);">Sign In to Dashboard</h2>
+          <p style="font-size:0.9rem;color:var(--slate-600);">Use Admin credentials (<code>nayan</code> / <code>nayan</code>) or Employee email &amp; password.</p>
+        </div>
+
+        <div class="alert" id="loginAlert"></div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label class="form-label">Username or Employee Email</label>
+            <input type="text" id="loginUser" class="form-control" placeholder="e.g. nayan or vishal@gmail.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" id="loginPass" class="form-control" placeholder="Enter password" required>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px;">Login to Dashboard &rarr;</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+  <script src="/static/js/site.js"></script>
+  <script>
+    renderShell("login");
+
+    // Redirect automatically if already logged in
+    fetch("/api/me").then(r => r.json()).then(d => {
+      if (d.authenticated) window.location.href = "/dashboard";
+    });
+
+    const loginAlert = document.getElementById("loginAlert");
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      loginAlert.className = "alert";
+      const res = await fetch("/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username: document.getElementById("loginUser").value,
+          password: document.getElementById("loginPass").value
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showAlert(loginAlert, data.error || "Invalid credentials", true);
+        return;
+      }
+      window.location.href = "/dashboard";
+    });
+  </script>
+</body>
+</html>

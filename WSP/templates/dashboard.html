@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Management Dashboard | Water Service Provider</title>
+  <meta name="theme-color" content="#0077c8">
+  <link rel="manifest" href="/static/manifest.json">
+  <link rel="icon" type="image/svg+xml" href="/static/images/icon.svg">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <!-- Compact Ocean-Blue Banner -->
+  <section class="page-banner" style="padding:44px 0;">
+    <div class="container">
+      <h1>WSP Management Dashboard</h1>
+      <div class="breadcrumb">
+        <a href="/">Home</a>
+        <span>&gt;</span>
+        <span>Admin Portal</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-soft">
+    <div class="container dash-shell">
+      <!-- Left Sidebar -->
+      <aside class="dash-sidebar">
+        <div class="dash-user">
+          <small id="dashRole">Admin</small>
+          <strong id="dashUserName">Loading...</strong>
+        </div>
+        <div class="dash-menu" id="dashMenu">
+          <button class="dash-tab active" data-tab="overview">Dashboard Overview</button>
+          <button class="dash-tab" data-tab="employees">Employees <span class="pill pill-blue" id="badge-emp">0</span></button>
+          <button class="dash-tab" data-tab="customers">Customers <span class="pill pill-blue" id="badge-cus">0</span></button>
+          <button class="dash-tab" data-tab="categories">Categories <span class="pill pill-blue" id="badge-cat">0</span></button>
+          <button class="dash-tab" data-tab="products">Products <span class="pill pill-blue" id="badge-prod">0</span></button>
+          <button class="dash-tab" data-tab="vehicles">Vehicles <span class="pill pill-blue" id="badge-veh">0</span></button>
+          <button class="dash-tab" data-tab="bills">Bills <span class="pill pill-blue" id="badge-bill">0</span></button>
+          <button class="dash-tab" data-tab="payments">Payments (QR / Card) <span class="pill pill-red" id="badge-unpaid">0</span></button>
+          <button class="dash-tab" data-tab="quotes">Quote Requests <span class="pill pill-orange" id="badge-quote">0</span></button>
+          <button class="dash-tab" data-tab="feedback">Customer Feedback <span class="pill pill-blue" id="badge-fb">0</span></button>
+        </div>
+        <div style="margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.12);">
+          <button class="btn btn-danger btn-sm" id="logoutBtn" style="width:100%;">Logout</button>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main>
+        <div class="alert" id="dashAlert"></div>
+
+        <!-- TAB: OVERVIEW -->
+        <section id="tab-overview" class="tab-panel">
+          <div class="kpi-grid">
+            <div class="kpi-card"><div><span>Total Employees</span><strong id="kpi-emp">0</strong></div><div class="kpi-icon">&#128100;</div></div>
+            <div class="kpi-card"><div><span>Total Customers</span><strong id="kpi-cus">0</strong></div><div class="kpi-icon">&#128101;</div></div>
+            <div class="kpi-card"><div><span>Total Categories</span><strong id="kpi-cat">0</strong></div><div class="kpi-icon">&#127991;</div></div>
+            <div class="kpi-card"><div><span>Total Products</span><strong id="kpi-prod">0</strong></div><div class="kpi-icon">&#128167;</div></div>
+            <div class="kpi-card"><div><span>Total Vehicles</span><strong id="kpi-veh">0</strong></div><div class="kpi-icon">&#128666;</div></div>
+            <div class="kpi-card"><div><span>Total Bills (Unpaid: <b id="kpi-unpaid">0</b>)</span><strong id="kpi-bill">0</strong></div><div class="kpi-icon">&#128179;</div></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>Quick Actions</h2>
+              <a href="/" class="btn btn-outline btn-sm">View Public Website &rarr;</a>
+            </div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" onclick="switchTab('bills')">+ Manage Bills</button>
+              <button class="btn btn-success btn-sm" onclick="switchTab('payments')">Pay Unpaid Bills (QR/Online)</button>
+              <button class="btn btn-navy btn-sm" onclick="switchTab('products')">Manage Products</button>
+              <button class="btn btn-outline btn-sm" onclick="switchTab('customers')">Manage Customers</button>
+              <button class="btn btn-outline btn-sm" onclick="switchTab('quotes')">View Quote Inquiries</button>
+              <button class="btn btn-outline btn-sm" onclick="switchTab('feedback')">Customer Feedback</button>
+            </div>
+          </div>
+
+          <div class="panel-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;">
+            <div style="max-width:560px;">
+              <h2 style="font-size:1.18rem;margin-bottom:6px;color:var(--navy-900);">Open on Mobile Phone (Same Wi-Fi)</h2>
+              <p style="font-size:0.9rem;color:var(--slate-600);margin-bottom:10px;">
+                Scan this QR code with your phone camera or open <code id="lanUrlText">Loading...</code> on your mobile Chrome browser (both PC &amp; mobile must be on the same Wi-Fi).
+              </p>
+              <p style="font-size:0.82rem;color:var(--slate-400);">
+                Note: To show <code>www.waterserviceprovider.com</code> in Chrome globally and make it searchable on Google, deploy this project to a cloud server (Render/Railway/VPS) and connect the registered domain.
+              </p>
+            </div>
+            <div style="text-align:center;">
+              <img id="mobileLanQr" src="" alt="Mobile Wi-Fi QR" style="width:130px;height:130px;border-radius:12px;border:1px solid var(--border-subtle);padding:6px;background:#fff;">
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: EMPLOYEES -->
+        <section id="tab-employees" class="tab-panel" style="display:none;">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>Manage Employees</h2>
+              <div class="search-bar">
+                <select id="empSearchBy" class="form-control" style="width:130px;">
+                  <option value="">Search By</option>
+                  <option value="Name">Name</option>
+                  <option value="Email">Email</option>
+                  <option value="Contact">Contact</option>
+                </select>
+                <input type="text" id="empSearchTxt" class="form-control" style="width:180px;" placeholder="Search...">
+                <button class="btn btn-primary btn-sm" onclick="loadEmployees()">Search</button>
+                <button class="btn btn-muted btn-sm" onclick="document.getElementById('empSearchTxt').value='';loadEmployees()">Show All</button>
+              </div>
+            </div>
+            <form id="empForm">
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">Emp ID *</label><input id="emp_eid" class="form-control" required></div>
+                <div class="form-group"><label class="form-label">Name</label><input id="emp_name" class="form-control"></div>
+                <div class="form-group"><label class="form-label">Email</label><input id="emp_email" class="form-control"></div>
+                <div class="form-group"><label class="form-label">Gender</label>
+                  <select id="emp_gender" class="form-control"><option>Male</option><option>Female</option><option>Other</option></select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">Contact</label><input id="emp_contact" class="form-control"></div>
+                <div class="form-group"><label class="form-label">D.O.B</label><input id="emp_dob" class="form-control" placeholder="DD-MM-YYYY"></div>
+                <div class="form-group"><label class="form-label">D.O.J</label><input id="emp_doj" class="form-control" placeholder="DD-MM-YYYY"></div>
+                <div class="form-group"><label class="form-label">Password</label><input id="emp_pass" class="form-control"></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">User Type</label>
+                  <select id="emp_utype" class="form-control"><option>Admin</option><option>Employee</option></select>
+                </div>
+                <div class="form-group"><label class="form-label">City</label><input id="emp_city" class="form-control"></div>
+                <div class="form-group"><label class="form-label">Salary</label><input id="emp_salary" class="form-control"></div>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;">
+                <button type="button" class="btn btn-primary btn-sm" onclick="saveEmployee(false)">Save</button>
+                <button type="button" class="btn btn-success btn-sm" onclick="saveEmployee(true)">Update</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteItem('employees', document.getElementById('emp_eid').value, loadEmployees, clearEmpForm)">Delete</button>
+                <button type="button" class="btn btn-muted btn-sm" onclick="clearEmpForm()">Clear</button>
+              </div>
+            </form>
+          </div>
+          <div class="panel-card">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Emp ID</th><th>Name</th><th>Email</th><th>Gender</th><th>Contact</th><th>D.O.B</th><th>D.O.J</th><th>Type</th><th>City</th><th>Salary</th></tr></thead>
+                <tbody id="empTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: CUSTOMERS -->
+        <section id="tab-customers" class="tab-panel" style="display:none;">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>Manage Customers</h2>
+              <div class="search-bar">
+                <select id="cusSearchBy" class="form-control" style="width:130px;">
+                  <option value="">Search By</option>
+                  <option value="Name">Name</option>
+                  <option value="Email">Email</option>
+                  <option value="Contact">Contact</option>
+                </select>
+                <input type="text" id="cusSearchTxt" class="form-control" style="width:180px;" placeholder="Search...">
+                <button class="btn btn-primary btn-sm" onclick="loadCustomers()">Search</button>
+                <button class="btn btn-muted btn-sm" onclick="document.getElementById('cusSearchTxt').value='';loadCustomers()">Show All</button>
+              </div>
+            </div>
+            <form id="cusForm">
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">Customer ID *</label><input id="cus_cid" class="form-control" required></div>
+                <div class="form-group"><label class="form-label">Name</label><input id="cus_name" class="form-control"></div>
+                <div class="form-group"><label class="form-label">Email</label><input id="cus_email" class="form-control"></div>
+                <div class="form-group"><label class="form-label">Gender</label>
+                  <select id="cus_gender" class="form-control"><option>Male</option><option>Female</option><option>Other</option></select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">Contact</label><input id="cus_contact" class="form-control"></div>
+                <div class="form-group"><label class="form-label">Area</label><input id="cus_area" class="form-control"></div>
+                <div class="form-group"><label class="form-label">City</label><input id="cus_city" class="form-control"></div>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;">
+                <button type="button" class="btn btn-primary btn-sm" onclick="saveCustomer(false)">Save</button>
+                <button type="button" class="btn btn-success btn-sm" onclick="saveCustomer(true)">Update</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteItem('customers', document.getElementById('cus_cid').value, loadCustomers, clearCusForm)">Delete</button>
+                <button type="button" class="btn btn-muted btn-sm" onclick="clearCusForm()">Clear</button>
+              </div>
+            </form>
+          </div>
+          <div class="panel-card">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Cus ID</th><th>Name</th><th>Email</th><th>Gender</th><th>Contact</th><th>Area</th><th>City</th></tr></thead>
+                <tbody id="cusTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: CATEGORIES -->
+        <section id="tab-categories" class="tab-panel" style="display:none;">
+          <div class="panel-card">
+            <div class="panel-header"><h2>Manage Brand Categories</h2></div>
+            <div class="form-row" style="align-items:end;">
+              <div class="form-group"><label class="form-label">Selected ID</label><input id="cat_cid" class="form-control" readonly placeholder="Auto"></div>
+              <div class="form-group"><label class="form-label">Brand / Category Name *</label><input id="cat_name" class="form-control" placeholder="e.g. Bisleri, Bottel"></div>
+              <div class="form-group" style="display:flex;gap:10px;">
+                <button type="button" class="btn btn-success btn-sm" onclick="addCategory()">Add</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteItem('categories', document.getElementById('cat_cid').value, loadCategories, ()=>{document.getElementById('cat_cid').value='';document.getElementById('cat_name').value='';})">Delete</button>
+              </div>
+            </div>
+          </div>
+          <div class="panel-card">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Category ID</th><th>Brand / Category Name</th></tr></thead>
+                <tbody id="catTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: PRODUCTS -->
+        <section id="tab-products" class="tab-panel" style="display:none;">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>Manage Products</h2>
+              <div class="search-bar">
+                <select id="prodSearchBy" class="form-control" style="width:130px;">
+                  <option value="">Search By</option>
+                  <option value="Category">Category</option>
+                  <option value="Name">Name</option>
+                </select>
+                <input type="text" id="prodSearchTxt" class="form-control" style="width:180px;" placeholder="Search...">
+                <button class="btn btn-primary btn-sm" onclick="loadProducts()">Search</button>
+                <button class="btn btn-muted btn-sm" onclick="document.getElementById('prodSearchTxt').value='';loadProducts()">Show All</button>
+              </div>
+            </div>
+            <form id="prodForm">
+              <input type="hidden" id="prod_pid">
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">Category *</label><select id="prod_cat" class="form-control"></select></div>
+                <div class="form-group"><label class="form-label">Product Name *</label><input id="prod_name" class="form-control"></div>
+                <div class="form-group"><label class="form-label">Price (&#8377;)</label><input id="prod_price" class="form-control"></div>
+                <div class="form-group"><label class="form-label">Quantity</label><input id="prod_qty" class="form-control"></div>
+                <div class="form-group"><label class="form-label">Status</label>
+                  <select id="prod_status" class="form-control"><option>Active</option><option>Inactive</option></select>
+                </div>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary btn-sm" onclick="saveProduct(false)">Save</button>
+                <button type="button" class="btn btn-success btn-sm" onclick="saveProduct(true)">Update</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteItem('products', document.getElementById('prod_pid').value, loadProducts, clearProdForm)">Delete</button>
+                <button type="button" class="btn btn-muted btn-sm" onclick="clearProdForm()">Clear</button>
+              </div>
+            </form>
+          </div>
+          <div class="panel-card">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>PID</th><th>Category</th><th>Name</th><th>Price</th><th>Qty</th><th>Status</th></tr></thead>
+                <tbody id="prodTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: VEHICLES -->
+        <section id="tab-vehicles" class="tab-panel" style="display:none;">
+          <div class="panel-card">
+            <div class="panel-header"><h2>Manage Delivery Vehicles</h2></div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Vehicle No *</label><input id="veh_no" class="form-control" placeholder="e.g. 1234"></div>
+              <div class="form-group"><label class="form-label">Vehicle Name</label><input id="veh_name" class="form-control" placeholder="e.g. Tata Ace"></div>
+              <div class="form-group"><label class="form-label">Driver Name</label><input id="veh_driver" class="form-control"></div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="saveVehicle(false)">Save</button>
+              <button type="button" class="btn btn-success btn-sm" onclick="saveVehicle(true)">Update</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteItem('vehicles', document.getElementById('veh_no').value, loadVehicles, clearVehForm)">Delete</button>
+              <button type="button" class="btn btn-muted btn-sm" onclick="clearVehForm()">Clear</button>
+            </div>
+          </div>
+          <div class="panel-card">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Vehicle No</th><th>Vehicle Name</th><th>Driver Name</th></tr></thead>
+                <tbody id="vehTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: BILLS -->
+        <section id="tab-bills" class="tab-panel" style="display:none;">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>Manage Customer Bills</h2>
+              <div class="search-bar">
+                <select id="billSearchBy" class="form-control" style="width:130px;">
+                  <option value="">Search By</option>
+                  <option value="Cou ID">Cou ID</option>
+                  <option value="Name">Name</option>
+                  <option value="Area">Area</option>
+                  <option value="Status">Status</option>
+                </select>
+                <input type="text" id="billSearchTxt" class="form-control" style="width:180px;" placeholder="Search...">
+                <button class="btn btn-primary btn-sm" onclick="loadBills()">Search</button>
+                <button class="btn btn-muted btn-sm" onclick="document.getElementById('billSearchTxt').value='';loadBills()">Show All</button>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Cou / Bill ID *</label><input id="bill_id" class="form-control"></div>
+              <div class="form-group"><label class="form-label">Customer Name</label><input id="bill_name" class="form-control"></div>
+              <div class="form-group"><label class="form-label">Area</label><input id="bill_area" class="form-control"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Date</label><input id="bill_date" class="form-control" placeholder="DD-MM-YYYY"></div>
+              <div class="form-group"><label class="form-label">Amount (&#8377;)</label><input id="bill_amount" class="form-control"></div>
+              <div class="form-group"><label class="form-label">Status</label>
+                <select id="bill_status" class="form-control"><option>Unpaid</option><option>Paid</option></select>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="saveBill(false)">Save</button>
+              <button type="button" class="btn btn-success btn-sm" onclick="saveBill(true)">Update</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteItem('bills', document.getElementById('bill_id').value, loadBills, clearBillForm)">Delete</button>
+              <button type="button" class="btn btn-warning btn-sm" onclick="switchTab('payments')">Go to Payments</button>
+              <button type="button" class="btn btn-muted btn-sm" onclick="clearBillForm()">Clear</button>
+            </div>
+          </div>
+          <div class="panel-card">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Cou ID</th><th>Name</th><th>Area</th><th>Date</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="billTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: PAYMENTS -->
+        <section id="tab-payments" class="tab-panel" style="display:none;">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>Unpaid Bills &mdash; QR Code &amp; Online Payment</h2>
+              <button class="btn btn-outline btn-sm" onclick="loadUnpaidBills()">Refresh Unpaid List</button>
+            </div>
+            <p style="font-size:0.9rem;color:var(--slate-600);margin-bottom:16px;">
+              Select any unpaid bill below to generate a scannable UPI QR Code or complete Online Card/UPI payment.
+            </p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Cou ID</th><th>Name</th><th>Area</th><th>Date</th><th>Amount</th><th>Status</th><th>Pay Options</th></tr></thead>
+                <tbody id="unpaidTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: QUOTES -->
+        <section id="tab-quotes" class="tab-panel" style="display:none;">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>Customer Quote Requests</h2>
+              <button class="btn btn-outline btn-sm" onclick="loadQuotes()">Refresh</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Email</th><th>Service</th><th>Message</th><th>Status</th><th>Received</th><th>Action</th></tr></thead>
+                <tbody id="quoteTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: CUSTOMER FEEDBACK -->
+        <section id="tab-feedback" class="tab-panel" style="display:none;">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>Customer Feedback &amp; Reviews</h2>
+              <button class="btn btn-outline btn-sm" onclick="loadAdminFeedback()">Refresh</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>ID</th><th>Name</th><th>Area</th><th>Rating</th><th>Feedback Message</th><th>Date</th><th>Action</th></tr></thead>
+                <tbody id="fbTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </section>
+
+  <!-- Dashboard Payment Modal -->
+  <div class="modal-backdrop" id="dashPayModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="document.getElementById('dashPayModal').classList.remove('open')">&times;</button>
+      <h3 id="dpTitle" style="margin-bottom:6px;color:var(--navy-900);">Payment</h3>
+      <p id="dpSub" style="font-size:0.9rem;color:var(--slate-600);margin-bottom:16px;"></p>
+      <div class="alert" id="dpAlert"></div>
+
+      <div id="dpQrBox" style="display:none;text-align:center;">
+        <img id="dpQrImg" src="" alt="QR Code" style="width:220px;height:220px;margin:0 auto 14px;border:1px solid var(--border);border-radius:10px;padding:8px;">
+        <p style="font-size:0.86rem;color:var(--slate-600);margin-bottom:14px;">UPI: <code>wsp@upi</code></p>
+        <button type="button" class="btn btn-success" id="dpConfirmQrBtn" style="width:100%;">Payment Done &mdash; Mark Paid</button>
+      </div>
+
+      <form id="dpOnlineForm" style="display:none;">
+        <div class="form-group"><label class="form-label">Name on Card</label><input id="dpCardName" class="form-control"></div>
+        <div class="form-group"><label class="form-label">Card Number (16 digits)</label><input id="dpCardNum" class="form-control" placeholder="1234 5678 9012 3456"></div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Expiry (MM/YY)</label><input id="dpExpiry" class="form-control" placeholder="12/28"></div>
+          <div class="form-group"><label class="form-label">CVV</label><input type="password" id="dpCvv" class="form-control" maxlength="4"></div>
+        </div>
+        <div style="text-align:center;font-size:0.82rem;color:var(--slate-400);margin:4px 0 10px;">&mdash; OR UPI ID &mdash;</div>
+        <div class="form-group"><label class="form-label">UPI ID</label><input id="dpUpi" class="form-control" placeholder="customer@upi"></div>
+        <button type="submit" class="btn btn-success" style="width:100%;">Pay Now</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+  <script src="/static/js/site.js"></script>
+  <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

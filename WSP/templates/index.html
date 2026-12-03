@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Water Service Provider (WSP) - Pure mineral water delivery, 7-stage RO+UV purification plants, fleet tanker supply, and instant digital QR bill payments.">
+  <title>Water Service Provider | Pure Water &amp; Digital Billing</title>
+  <meta name="theme-color" content="#0077c8">
+  <link rel="manifest" href="/static/manifest.json">
+  <link rel="icon" type="image/svg+xml" href="/static/images/icon.svg">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <!-- Ocean-Blue Hero Section -->
+  <section class="hero-home">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">&#128167; Certified Water Purification &amp; Delivery Network</div>
+        <h1>Transforming Water Into Pure Living</h1>
+        <p>
+          Trusted since 2001, Water Service Provider (WSP) combines multi-stage RO+UV purification, fleet-backed doorstep delivery, and instant digital QR billing for homes, hospitals, and businesses.
+        </p>
+        <div class="hero-cta">
+          <a href="/products" class="btn btn-white">Explore Water Products &rarr;</a>
+          <a href="/login" class="btn btn-navy">Admin &amp; Staff Portal</a>
+        </div>
+      </div>
+
+      <!-- Quick Bill Lookup & Pay Widget (Connected to wsp.db) -->
+      <div class="hero-card" id="bill-pay">
+        <h3>Quick Water Bill Check &amp; Pay</h3>
+        <p>Enter your Customer / Bill ID (e.g. <code>101</code>) to check status and pay via QR or Online.</p>
+        <div class="alert" id="quickBillAlert"></div>
+        <form id="quickBillForm" style="display:flex;gap:10px;margin-bottom:14px;">
+          <input type="text" id="quickCouId" class="form-control" placeholder="Enter Cou / Bill ID..." required>
+          <button type="submit" class="btn btn-primary">Check</button>
+        </form>
+        <div id="quickBillResult" style="display:none;background:var(--blue-50);border:1px solid var(--border);border-radius:10px;padding:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong id="qbName" style="font-size:1.05rem;"></strong>
+            <span id="qbStatus" class="pill"></span>
+          </div>
+          <div style="font-size:0.88rem;color:var(--slate-600);margin-bottom:12px;">
+            Area: <span id="qbArea"></span> &bull; Date: <span id="qbDate"></span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="price-tag" id="qbAmount"></span>
+            <div id="qbPayBtns" style="display:flex;gap:8px;">
+              <button type="button" class="btn btn-primary btn-sm" id="qbQrBtn">QR Pay</button>
+              <button type="button" class="btn btn-success btn-sm" id="qbOnlineBtn">Online Pay</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us Section (Matches Reference Screenshot Layout) -->
+  <section class="section">
+    <div class="container about-grid">
+      <div class="about-media">
+        <div class="est-badge">
+          <span>Est</span>
+          <strong>2001</strong>
+        </div>
+        <div class="about-photo-wrap">
+          <img src="/static/images/about-plant.jpg" alt="Water Service Provider Filtration Engineer">
+        </div>
+        <a href="/about" class="play-badge" title="Learn More About Us">&#9654;</a>
+      </div>
+
+      <div>
+        <div class="section-eyebrow">&#128167; About Us</div>
+        <h2 class="section-title">Transforming Water Into Pure Living</h2>
+        <p class="section-lead">
+          Founded in 2001, Water Service Provider (WSP) has been at the forefront of water treatment innovation. We combine cutting-edge filtration technology with deep environmental responsibility to deliver water purification solutions trusted by hospitals, factories, municipalities, and households.
+        </p>
+
+        <div class="about-points">
+          <div class="about-point"><span class="check-dot">&#10003;</span> 7-Stage RO + UV + Mineral</div>
+          <div class="about-point"><span class="check-dot">&#10003;</span> Dedicated Fleet Delivery</div>
+          <div class="about-point"><span class="check-dot">&#10003;</span> Instant QR &amp; Online Billing</div>
+          <div class="about-point"><span class="check-dot">&#10003;</span> Lab-Tested Pure TDS</div>
+        </div>
+
+        <div style="display:flex;gap:14px;flex-wrap:wrap;">
+          <a href="/about" class="btn btn-primary">More About Us &rarr;</a>
+          <a href="/contact" class="btn btn-outline">Request Water Supply</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Services -->
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-header-center">
+        <div class="section-eyebrow">&#9881; Our Services</div>
+        <h2 class="section-title">Complete Water Purification &amp; Supply Solutions</h2>
+        <p class="section-lead">From packaged mineral bottles and 20L jars to commercial RO plants and scheduled tanker fleet logistics.</p>
+      </div>
+
+      <div class="cards-grid-3">
+        <div class="card">
+          <div class="card-icon">&#128167;</div>
+          <h3>Mineral Water Supply</h3>
+          <p>Hygienically sealed bottles, 20L dispensers, and bulk canisters delivered fresh to homes, offices, and events.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#128666;</div>
+          <h3>Fleet &amp; Route Delivery</h3>
+          <p>Dedicated vehicles and verified drivers ensuring on-time daily delivery across every city zone and industrial area.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#128179;</div>
+          <h3>Smart Billing &amp; QR Pay</h3>
+          <p>Automated customer billing records with instant UPI QR code generation and card/UPI online payment confirmation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Products Preview (from wsp.db) -->
+  <section class="section">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:36px;">
+        <div>
+          <div class="section-eyebrow">&#129524; Our Products</div>
+          <h2 class="section-title" style="margin-bottom:6px;">Pure Water Products &amp; Stock</h2>
+          <p class="section-lead">Live catalog synced directly with our Water Service Provider inventory database.</p>
+        </div>
+        <a href="/products" class="btn btn-outline">View All Products &rarr;</a>
+      </div>
+      <div class="cards-grid-4" id="homeProductsGrid">
+        <p style="color:var(--slate-600);">Loading products...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Feedback & Ratings Section -->
+  <section class="section section-soft" id="feedback">
+    <div class="container">
+      <div class="section-header-center">
+        <div class="section-eyebrow">&#9733; Customer Feedback</div>
+        <h2 class="section-title">What Our Customers Say</h2>
+        <p class="section-lead">Share your experience with Water Service Provider or read verified reviews (<strong id="fbSummary">Loading...</strong>).</p>
+      </div>
+
+      <div class="about-grid" style="align-items:start;">
+        <!-- Live Feedback Cards -->
+        <div class="cards-grid-3" id="feedbackGrid" style="grid-template-columns:1fr;gap:18px;">
+          <p style="color:var(--slate-600);">Loading customer feedback...</p>
+        </div>
+
+        <!-- Leave Feedback Form -->
+        <div class="panel-card" style="padding:30px;">
+          <h3 style="font-size:1.3rem;margin-bottom:6px;color:var(--navy-900);">Give Your Feedback</h3>
+          <p style="font-size:0.9rem;color:var(--slate-600);margin-bottom:16px;">Rate our water quality, delivery speed, and service.</p>
+          <div class="alert" id="fbAlert"></div>
+          <form id="feedbackForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Your Name *</label>
+                <input type="text" id="fbName" class="form-control" placeholder="Enter your name" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Area / City</label>
+                <input type="text" id="fbArea" class="form-control" placeholder="e.g. Jalgaon / Kasoda">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Rating *</label>
+              <div class="star-picker" id="starPicker">
+                <button type="button" class="star-btn active" data-val="1">&#9733;</button>
+                <button type="button" class="star-btn active" data-val="2">&#9733;</button>
+                <button type="button" class="star-btn active" data-val="3">&#9733;</button>
+                <button type="button" class="star-btn active" data-val="4">&#9733;</button>
+                <button type="button" class="star-btn active" data-val="5">&#9733;</button>
+              </div>
+              <input type="hidden" id="fbRating" value="5">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Your Feedback *</label>
+              <textarea id="fbMessage" class="form-control" rows="3" placeholder="Write your review about Water Service Provider..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Submit Feedback &rarr;</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Get A Quote CTA Banner -->
+  <section class="page-banner" style="padding:64px 0;">
+    <div class="container">
+      <h2 style="font-size:2.1rem;font-weight:800;margin-bottom:12px;">Need Regular Water Delivery or Commercial Filtration?</h2>
+      <p style="max-width:620px;margin:0 auto 24px;color:rgba(255,255,255,0.92);">
+        Get a customized daily, weekly, or commercial quote for your home, hospital, office, or factory.
+      </p>
+      <a href="/contact" class="btn btn-white">Get A Quote &rarr;</a>
+    </div>
+  </section>
+
+  <!-- Payment Modal (QR & Online) -->
+  <div class="modal-backdrop" id="payModal">
+    <div class="modal-box">
+      <button class="modal-close" id="closePayModal">&times;</button>
+      <h3 id="payModalTitle" style="margin-bottom:6px;color:var(--navy-900);">Bill Payment</h3>
+      <p id="payModalSub" style="font-size:0.9rem;color:var(--slate-600);margin-bottom:16px;"></p>
+      <div class="alert" id="payModalAlert"></div>
+
+      <div id="qrPaySection" style="display:none;text-align:center;">
+        <img id="qrCodeImg" src="" alt="UPI QR Code" style="width:220px;height:220px;margin:0 auto 14px;border:1px solid var(--border);border-radius:10px;padding:8px;">
+        <p style="font-size:0.86rem;color:var(--slate-600);margin-bottom:16px;">Scan using any UPI app (<code>wsp@upi</code>) and click confirm.</p>
+        <button type="button" class="btn btn-success" id="confirmQrBtn" style="width:100%;">Payment Done &mdash; Mark Paid</button>
+      </div>
+
+      <form id="onlinePayForm" style="display:none;">
+        <div class="form-group">
+          <label class="form-label">Name on Card</label>
+          <input type="text" id="payCardName" class="form-control" placeholder="e.g. Nayan Patil">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Card Number (16 digits)</label>
+          <input type="text" id="payCardNum" class="form-control" placeholder="1234 5678 9012 3456">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Expiry (MM/YY)</label>
+            <input type="text" id="payExpiry" class="form-control" placeholder="12/28">
+          </div>
+          <div class="form-group">
+            <label class="form-label">CVV</label>
+            <input type="password" id="payCvv" class="form-control" placeholder="***" maxlength="4">
+          </div>
+        </div>
+        <div style="text-align:center;font-size:0.82rem;color:var(--slate-400);margin:4px 0 10px;">&mdash; OR PAY VIA UPI &mdash;</div>
+        <div class="form-group">
+          <label class="form-label">UPI ID</label>
+          <input type="text" id="payUpi" class="form-control" placeholder="yourname@upi">
+        </div>
+        <button type="submit" class="btn btn-success" style="width:100%;">Pay Now</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="/static/js/site.js"></script>
+  <script>
+    renderShell("home");
+
+    // Load live products preview
+    fetch("/api/public/products")
+      .then(r => r.json())
+      .then(data => {
+        const grid = document.getElementById("homeProductsGrid");
+        const items = (data.products || []).slice(0, 4);
+        if (!items.length) {
+          grid.innerHTML = `<p style="color:var(--slate-600);">No products added yet. Add products from the Admin Dashboard.</p>`;
+          return;
+        }
+        grid.innerHTML = items.map(p => `
+          <div class="product-card">
+            <div>
+              <span class="pill pill-blue">${p.cat || "General"}</span>
+              <h3 style="margin:12px 0 6px;font-size:1.12rem;">${p.name}</h3>
+              <p style="font-size:0.88rem;color:var(--slate-600);">Stock Qty: <strong>${p.qty}</strong></p>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--border);">
+              <span class="price-tag">&#8377;${p.price}</span>
+              <span class="pill ${p.status === 'Active' ? 'pill-green' : 'pill-orange'}">${p.status}</span>
+            </div>
+          </div>
+        `).join("");
+      });
+
+    // Quick Bill Lookup + Pay
+    let currentBill = null;
+    const qbAlert = document.getElementById("quickBillAlert");
+    const qbResult = document.getElementById("quickBillResult");
+
+    function loadBillById(id) {
+      qbAlert.className = "alert";
+      fetch(`/api/public/bill?cou_id=${encodeURIComponent(id)}`)
+        .then(async r => ({ ok: r.ok, data: await r.json() }))
+        .then(({ ok, data }) => {
+          if (!ok) {
+            qbResult.style.display = "none";
+            showAlert(qbAlert, data.error || "Bill not found", true);
+            return;
+          }
+          currentBill = data.bill;
+          document.getElementById("qbName").textContent = `#${currentBill.cou_id} - ${currentBill.name}`;
+          document.getElementById("qbArea").textContent = currentBill.area;
+          document.getElementById("qbDate").textContent = currentBill.date;
+          document.getElementById("qbAmount").textContent = `₹${currentBill.amount}`;
+          const st = document.getElementById("qbStatus");
+          st.textContent = currentBill.status;
+          st.className = `pill ${currentBill.status === "Paid" ? "pill-green" : "pill-red"}`;
+          document.getElementById("qbPayBtns").style.display = currentBill.status === "Paid" ? "none" : "flex";
+          qbResult.style.display = "block";
+        });
+    }
+
+    document.getElementById("quickBillForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      loadBillById(document.getElementById("quickCouId").value.trim());
+    });
+
+    const payModal = document.getElementById("payModal");
+    const payModalAlert = document.getElementById("payModalAlert");
+
+    function openPayModal(mode) {
+      if (!currentBill) return;
+      payModalAlert.className = "alert";
+      document.getElementById("payModalTitle").textContent = mode === "qr" ? "Scan QR Code to Pay" : "Online Card / UPI Payment";
+      document.getElementById("payModalSub").textContent = `Bill #${currentBill.cou_id} (${currentBill.name}) • Amount: ₹${currentBill.amount}`;
+      document.getElementById("qrPaySection").style.display = mode === "qr" ? "block" : "none";
+      document.getElementById("onlinePayForm").style.display = mode === "online" ? "block" : "none";
+      if (mode === "qr") {
+        document.getElementById("qrCodeImg").src = `/api/bills/${currentBill.cou_id}/qr?t=${Date.now()}`;
+      }
+      payModal.classList.add("open");
+    }
+
+    document.getElementById("qbQrBtn").addEventListener("click", () => openPayModal("qr"));
+    document.getElementById("qbOnlineBtn").addEventListener("click", () => openPayModal("online"));
+    document.getElementById("closePayModal").addEventListener("click", () => payModal.classList.remove("open"));
+
+    document.getElementById("confirmQrBtn").addEventListener("click", async () => {
+      const r = await fetch(`/api/public/bills/${currentBill.cou_id}/pay`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mode: "qr" })
+      });
+      const data = await r.json();
+      if (!r.ok) { showAlert(payModalAlert, data.error, true); return; }
+      payModal.classList.remove("open");
+      showAlert(qbAlert, "Bill Paid Successfully via QR!", false);
+      loadBillById(currentBill.cou_id);
+    });
+
+    document.getElementById("onlinePayForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const r = await fetch(`/api/public/bills/${currentBill.cou_id}/pay`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mode: "online",
+          card_name: document.getElementById("payCardName").value,
+          card_number: document.getElementById("payCardNum").value,
+          card_expiry: document.getElementById("payExpiry").value,
+          card_cvv: document.getElementById("payCvv").value,
+          upi_id: document.getElementById("payUpi").value
+        })
+      });
+      const data = await r.json();
+      if (!r.ok) { showAlert(payModalAlert, data.error, true); return; }
+      payModal.classList.remove("open");
+      showAlert(qbAlert, "Bill Paid Successfully Online!", false);
+      loadBillById(currentBill.cou_id);
+    });
+
+    // Customer Feedback Star Picker & Live Reviews
+    document.getElementById("starPicker").addEventListener("click", (e) => {
+      const btn = e.target.closest(".star-btn");
+      if (!btn) return;
+      const val = parseInt(btn.dataset.val, 10);
+      document.getElementById("fbRating").value = val;
+      document.querySelectorAll("#starPicker .star-btn").forEach(b => {
+        b.classList.toggle("active", parseInt(b.dataset.val, 10) <= val);
+      });
+    });
+
+    function loadFeedbacks() {
+      fetch("/api/public/feedback")
+        .then(r => r.json())
+        .then(data => {
+          document.getElementById("fbSummary").textContent =
+            data.count ? `${data.avg_rating}/5 ★ from ${data.count} reviews` : "Be the first to review!";
+          const grid = document.getElementById("feedbackGrid");
+          if (!data.items || !data.items.length) {
+            grid.innerHTML = `<div class="card"><h3>No Reviews Yet</h3><p>Submit the first customer review using the feedback form!</p></div>`;
+            return;
+          }
+          grid.innerHTML = data.items.slice(0, 4).map(f => `
+            <div class="card" style="padding:22px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <div>
+                  <strong style="font-size:1.05rem;">${f.name}</strong>
+                  <span style="font-size:0.84rem;color:var(--slate-600);margin-left:6px;">(${f.area || "Customer"})</span>
+                </div>
+                <span class="feedback-stars">${"&#9733;".repeat(f.rating)}${"&#9734;".repeat(5 - f.rating)}</span>
+              </div>
+              <p style="margin-bottom:6px;">${f.message}</p>
+              <small style="color:var(--slate-400);">${f.created_at}</small>
+            </div>
+          `).join("");
+        });
+    }
+    loadFeedbacks();
+
+    const fbAlert = document.getElementById("fbAlert");
+    document.getElementById("feedbackForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      fbAlert.className = "alert";
+      const r = await fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: document.getElementById("fbName").value,
+          area: document.getElementById("fbArea").value,
+          rating: document.getElementById("fbRating").value,
+          message: document.getElementById("fbMessage").value
+        })
+      });
+      const data = await r.json();
+      if (!r.ok) { showAlert(fbAlert, data.error || "Could not submit feedback", true); return; }
+      showAlert(fbAlert, data.message, false);
+      e.target.reset();
+      document.getElementById("fbRating").value = 5;
+      document.querySelectorAll("#starPicker .star-btn").forEach(b => b.classList.add("active"));
+      loadFeedbacks();
+    });
+  </script>
+</body>
+</html>

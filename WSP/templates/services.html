@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services | Water Service Provider</title>
+  <meta name="theme-color" content="#0077c8">
+  <link rel="manifest" href="/static/manifest.json">
+  <link rel="icon" type="image/svg+xml" href="/static/images/icon.svg">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <section class="page-banner">
+    <div class="container">
+      <h1>Our Services</h1>
+      <div class="breadcrumb">
+        <a href="/">Home</a>
+        <span>&gt;</span>
+        <span>Services</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header-center">
+        <div class="section-eyebrow">&#128167; Pure Solutions</div>
+        <h2 class="section-title">End-to-End Water Purification &amp; Supply</h2>
+        <p class="section-lead">Tailored purification, bottled supply, fleet delivery, and billing services managed seamlessly in our platform.</p>
+      </div>
+
+      <div class="cards-grid-3">
+        <div class="card">
+          <div class="card-icon">&#128167;</div>
+          <h3>20L Jar &amp; Bottle Distribution</h3>
+          <p>Daily doorstep delivery of chilled and room-temperature purified drinking water jars and sealed bottles.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#127981;</div>
+          <h3>Commercial RO Plants</h3>
+          <p>High-capacity reverse osmosis systems engineered for hospitals, schools, hotels, and manufacturing units.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#128666;</div>
+          <h3>Fleet Tanker Supply (<span id="fleetCount">3</span>+ Vehicles)</h3>
+          <p>Dedicated water tankers and route vans driven by experienced staff for bulk residential and event needs.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#128203;</div>
+          <h3>Scheduled Subscription Billing</h3>
+          <p>Monthly and per-delivery customer billing with area-wise tracking and instant invoice updates.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#128241;</div>
+          <h3>UPI QR &amp; Card Payments</h3>
+          <p>Generate scannable UPI QR codes per bill or settle dues immediately via secure online card/UPI checkout.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#128295;</div>
+          <h3>AMC &amp; Water Testing</h3>
+          <p>Routine TDS, pH, and microbiological testing plus preventive membrane maintenance for peak purity.</p>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:42px;">
+        <a href="/contact" class="btn btn-primary">Book A Water Service &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+  <script src="/static/js/site.js"></script>
+  <script>
+    renderShell("services");
+    fetch("/api/public/products")
+      .then(r => r.json())
+      .then(d => {
+        if (d.fleet_count !== undefined) {
+          document.getElementById("fleetCount").textContent = d.fleet_count;
+        }
+      });
+  </script>
+</body>
+</html>

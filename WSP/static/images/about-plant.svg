@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 460" width="640" height="460">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8f5fe"/>
+      <stop offset="100%" stop-color="#cbe7fa"/>
+    </linearGradient>
+    <linearGradient id="pipeGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+    <linearGradient id="tankGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0f2942"/>
+      <stop offset="50%" stop-color="#1e4976"/>
+      <stop offset="100%" stop-color="#0f2942"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="460" rx="18" fill="url(#bgGrad)"/>
+  <!-- Facility grid backdrop -->
+  <g opacity="0.25" stroke="#0077c8" stroke-width="1">
+    <line x1="0" y1="90" x2="640" y2="90"/>
+    <line x1="0" y1="180" x2="640" y2="180"/>
+    <line x1="0" y1="270" x2="640" y2="270"/>
+    <line x1="0" y1="360" x2="640" y2="360"/>
+    <line x1="120" y1="0" x2="120" y2="460"/>
+    <line x1="260" y1="0" x2="260" y2="460"/>
+    <line x1="400" y1="0" x2="400" y2="460"/>
+    <line x1="540" y1="0" x2="540" y2="460"/>
+  </g>
+  <!-- RO Filtration Tanks -->
+  <rect x="65" y="105" width="90" height="250" rx="28" fill="url(#tankGrad)"/>
+  <rect x="78" y="135" width="64" height="190" rx="12" fill="#0077c8" opacity="0.4"/>
+  <rect x="180" y="85" width="100" height="270" rx="32" fill="url(#tankGrad)"/>
+  <rect x="195" y="115" width="70" height="210" rx="14" fill="#38bdf8" opacity="0.45"/>
+  <!-- Connecting Pipes & Valves -->
+  <path d="M110 105 V60 H230 V85" fill="none" stroke="url(#pipeGrad)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M230 60 H420 V160" fill="none" stroke="url(#pipeGrad)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M280 240 H470 V360" fill="none" stroke="url(#pipeGrad)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pressure Gauges -->
+  <circle cx="170" cy="60" r="18" fill="#ffffff" stroke="#041b3b" stroke-width="4"/>
+  <line x1="170" y1="60" x2="180" y2="50" stroke="#0077c8" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="345" cy="60" r="18" fill="#ffffff" stroke="#041b3b" stroke-width="4"/>
+  <line x1="345" y1="60" x2="355" y2="48" stroke="#0077c8" stroke-width="3" stroke-linecap="round"/>
+  <!-- Valve Wheels -->
+  <circle cx="145" cy="215" r="14" fill="#0077c8" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="295" cy="240" r="14" fill="#0077c8" stroke="#ffffff" stroke-width="3"/>
+  <!-- Digital Quality Monitor / Technician Station -->
+  <rect x="355" y="160" width="195" height="145" rx="14" fill="#041b3b"/>
+  <rect x="369" y="174" width="167" height="100" rx="8" fill="#0b355c"/>
+  <!-- Pure Water Wave on Monitor -->
+  <path d="M369 236 Q410 210 452 236 T536 236 V274 H369 Z" fill="#0099e6" opacity="0.75"/>
+  <text x="385" y="205" fill="#7dd3fc" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">TDS: 42 ppm • PURE</text>
+  <text x="385" y="224" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="11">pH 7.4 | 99.9% RO+UV</text>
+  <!-- Lab Coat Engineer Illustration -->
+  <circle cx="452" cy="340" r="26" fill="#f1c7a6"/>
+  <path d="M425 332 Q452 302 479 332" fill="#0284c7"/>
+  <path d="M402 440 C402 385 502 385 502 440 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <path d="M432 378 L452 415 L472 378" fill="#0077c8" opacity="0.2"/>
+  <!-- Water Droplet Badge -->
+  <path d="M555 75 C555 75 585 115 585 135 A30 30 0 1 1 525 135 C525 115 555 75 555 75 Z" fill="#0077c8"/>
+  <path d="M545 120 Q540 142 555 150" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+</svg>

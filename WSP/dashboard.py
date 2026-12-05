@@ -1,138 +1,218 @@
-from tkinter import*
-from PIL import Image,ImageTk #pip install pillow
+from tkinter import *
+from tkinter import messagebox
+from pathlib import Path
+import os
+import sqlite3
+import sys
+
+HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
 from employee import employeeClass
 from customer import customerClass
 from categroy1 import categoryClass
-from product1  import Productclass
-from vehicls  import vehicleClass
+from product1 import Productclass
+from vehicls import vehicleClass
 from bill import billClass
 from payment import paymentClass
-from tkinter import ttk,messagebox
 
-import os
-import sqlite3
+DB_FILE = str(HERE / "wsp.db")
+
+
 class WSPS:
-    def __init__(self,root):
-        self.root=root
+    def __init__(self, root):
+        self.root = root
+        self.root.title("Water Service Provider - Management Dashboard")
         self.root.geometry("1350x700+0+0")
-        self.root.config(bg="white")
-        #===title===
-        self.icon_title=PhotoImage(file="")
-        title=Label(self.root,text=" WSP :: Water Service Provider",image=self.icon_title,compound=LEFT,font=("times new roman",40,"bold"),bg="#FF00FF",fg="#FFD700",anchor="w",padx=20).place(x=0,y=0,relwidth=1,height=70)
+        self.root.config(bg="#F4F9FE")
 
-        #===btn_logout===
-        btn_logout=Button(self.root,text="Logout",command=self.logout,font=("times new roman",15,"bold"),bg="#FFD700",cursor="hand2").place(x=1150,y=10,height=50,width=150)
+        # Top Navy Utility Bar
+        topbar = Frame(self.root, bg="#041630", height=34)
+        topbar.pack(side=TOP, fill=X)
+        Label(
+            topbar,
+            text="water.service.provider.com   |   9637381221",
+            font=("Segoe UI", 10),
+            bg="#041630",
+            fg="#DBEAFE",
+        ).pack(side=LEFT, padx=24, pady=5)
+        Label(
+            topbar,
+            text="Welcome to Water Service Provider Office",
+            font=("Segoe UI", 10, "bold"),
+            bg="#041630",
+            fg="#FFFFFF",
+        ).pack(side=RIGHT, padx=24, pady=5)
 
-        #===Left Menu===
-        
+        # Ocean-Blue Title Banner
+        header = Frame(self.root, bg="#0077C8", height=72)
+        header.pack(side=TOP, fill=X)
+        Label(
+            header,
+            text="WATER SERVICE PROVIDER  •  Admin Dashboard",
+            font=("Segoe UI", 22, "bold"),
+            bg="#0077C8",
+            fg="#FFFFFF",
+        ).place(x=24, y=15)
 
-        LeftMenu=Frame(self.root,bd=2,relief=RIDGE,bg="white")
-        LeftMenu.place(x=0,y=102,width=200,height=565)
-        
+        Button(
+            header,
+            text="Logout",
+            command=self.logout,
+            font=("Segoe UI", 11, "bold"),
+            bg="#FFFFFF",
+            fg="#0077C8",
+            bd=0,
+            cursor="hand2",
+        ).place(x=1180, y=16, height=40, width=130)
 
-        btn_menu=Label(LeftMenu,text="Menu",font=("times new roman",20),bg="#009688").pack(side=TOP,fill=X)
-        btn_employee=Button(LeftMenu,text="Employee",command=self.employee,compound=LEFT,padx=5,anchor="w",font=("times new roman",20,"bold"),bg="#00FFFF",bd=3,cursor="hand2").pack(side=TOP,fill=X)
-        btn_customer=Button(LeftMenu,text="Customer",command=self.coustomer,compound=LEFT,padx=5,anchor="w",font=("times new roman",20,"bold"),bg="#00FFFF",bd=3,cursor="hand2").pack(side=TOP,fill=X)
-        btn_category=Button(LeftMenu,text="Category",command=self.category1,compound=LEFT,padx=5,anchor="w",font=("times new roman",20,"bold"),bg="#00FFFF",bd=3,cursor="hand2").pack(side=TOP,fill=X)
-        btn_product=Button(LeftMenu,text="Product",command=self.product1,compound=LEFT,padx=5,anchor="w",font=("times new roman",20,"bold"),bg="#00FFFF",bd=3,cursor="hand2").pack(side=TOP,fill=X)
-        btn_vichel=Button(LeftMenu,text="Vehicles",command=self.vehicls,compound=LEFT,padx=5,anchor="w",font=("times new roman",20,"bold"),bg="#00FFFF",bd=3,cursor="hand2").pack(side=TOP,fill=X)
-        btn_bill=Button(LeftMenu,text="Bills",command=self.bill,compound=LEFT,padx=5,anchor="w",font=("times new roman",20,"bold"),bg="#00FFFF",bd=3,cursor="hand2").pack(side=TOP,fill=X)
-        btn_payment=Button(LeftMenu,text="Payment",command=self.payment,compound=LEFT,padx=5,anchor="w",font=("times new roman",20,"bold"),bg="#00FFFF",bd=3,cursor="hand2").pack(side=TOP,fill=X)
-        btn_exit=Button(LeftMenu,text="Exit",compound=LEFT,padx=5,anchor="w",font=("times new roman",20,"bold"),bg="#00FFFF",bd=3,cursor="hand2").pack(side=TOP,fill=X)
+        # Left Navy Sidebar Menu
+        LeftMenu = Frame(self.root, bd=0, bg="#041630")
+        LeftMenu.place(x=18, y=126, width=225, height=520)
 
+        Label(
+            LeftMenu,
+            text="MENU",
+            font=("Segoe UI", 13, "bold"),
+            bg="#0077C8",
+            fg="#FFFFFF",
+            pady=12,
+        ).pack(side=TOP, fill=X)
 
-     #===Content===
+        menu_items = [
+            ("Employee", self.employee),
+            ("Customer", self.coustomer),
+            ("Category", self.category1),
+            ("Product", self.product1),
+            ("Vehicles", self.vehicls),
+            ("Bills", self.bill),
+            ("Payment", self.payment),
+            ("Exit", self.root.destroy),
+        ]
+        for label, cmd in menu_items:
+            Button(
+                LeftMenu,
+                text=f"  {label}",
+                command=cmd,
+                anchor="w",
+                padx=14,
+                font=("Segoe UI", 13, "bold"),
+                bg="#071E3D",
+                fg="#DBEAFE",
+                activebackground="#0077C8",
+                activeforeground="#FFFFFF",
+                bd=0,
+                pady=9,
+                cursor="hand2",
+            ).pack(side=TOP, fill=X, pady=2)
 
-        self.lbl_employee=Label(self.root,text="Total Employee\n[ 0 ]",bd=5,relief=RIDGE,bg="#33bbf9",fg="white",font=("goudy old style",20,"bold"))
-        self.lbl_employee.place(x=300,y=120,height=150,width=300)
+        # KPI Cards (Clean White + Ocean-Blue Accent)
+        card_cfg = dict(
+            bd=1,
+            relief=SOLID,
+            bg="#FFFFFF",
+            fg="#071E3D",
+            font=("Segoe UI", 17, "bold"),
+            highlightbackground="#CBE3F7",
+            highlightthickness=1,
+        )
+        self.lbl_employee = Label(self.root, text="Total Employees\n[ 0 ]", **card_cfg)
+        self.lbl_employee.place(x=280, y=145, height=155, width=315)
 
-        self.lbl_customerr=Label(self.root,text="Total Customer\n[ 0 ]",bd=5,relief=RIDGE,bg="#ff5722",fg="white",font=("goudy old style",20,"bold"))
-        self.lbl_customerr.place(x=650,y=120,height=150,width=300)
+        self.lbl_customerr = Label(self.root, text="Total Customers\n[ 0 ]", **card_cfg)
+        self.lbl_customerr.place(x=630, y=145, height=155, width=315)
 
-        self.lbl_category=Label(self.root,text="Total Category\n[ 0 ]",bd=5,relief=RIDGE,bg="#009688",fg="white",font=("goudy old style",20,"bold"))
-        self.lbl_category.place(x=1000,y=120,height=150,width=300)
+        self.lbl_category = Label(self.root, text="Total Categories\n[ 0 ]", **card_cfg)
+        self.lbl_category.place(x=980, y=145, height=155, width=315)
 
-        self.lbl_product=Label(self.root,text="Total Product\n[ 0 ]",bd=5,relief=RIDGE,bg="#607d8b",fg="white",font=("goudy old style",20,"bold"))
-        self.lbl_product.place(x=300,y=300,height=150,width=300)
+        self.lbl_product = Label(self.root, text="Total Products\n[ 0 ]", **card_cfg)
+        self.lbl_product.place(x=280, y=335, height=155, width=315)
 
-        self.lbl_vehicle=Label(self.root,text="Total vehicle\n[ 0 ]",bd=5,relief=RIDGE,bg="#ffc107",fg="white",font=("goudy old style",20,"bold"))
-        self.lbl_vehicle.place(x=650,y=300,height=150,width=300)
-        
-        
-        self.lbl_bill=Label(self.root,text="Total Bills\n[ 0 ]",bd=5,relief=RIDGE,bg="pink",fg="white",font=("goudy old style",20,"bold"))
-        self.lbl_bill.place(x=1000,y=300,height=150,width=300)
-        #===footer===
-        lbl_footer=Label(self.root,text="WSP :: Water Service Provider",font=("times new roman",15),bg="#4d636d",fg="white").pack(side=BOTTOM,fill=X)
+        self.lbl_vehicle = Label(self.root, text="Total Vehicles\n[ 0 ]", **card_cfg)
+        self.lbl_vehicle.place(x=630, y=335, height=155, width=315)
+
+        self.lbl_bill = Label(self.root, text="Total Bills\n[ 0 ]", **card_cfg)
+        self.lbl_bill.place(x=980, y=335, height=155, width=315)
+
+        # Footer
+        Label(
+            self.root,
+            text="Water Service Provider (WSP)  |  Pure Living  |  9637381221",
+            font=("Segoe UI", 11),
+            bg="#041630",
+            fg="#CBD5E1",
+            pady=6,
+        ).pack(side=BOTTOM, fill=X)
+
         self.update_content()
-    #==========================================================================================================
+
     def employee(self):
-        self.new_win=Toplevel(self.root)
-        self.new_obj=employeeClass(self.new_win)
-        
+        self.new_win = Toplevel(self.root)
+        self.new_obj = employeeClass(self.new_win)
+
     def coustomer(self):
-        self.new_win=Toplevel(self.root)
-        self.new_obj=customerClass(self.new_win) 
-        
+        self.new_win = Toplevel(self.root)
+        self.new_obj = customerClass(self.new_win)
+
     def category1(self):
-        self.new_win=Toplevel(self.root)
-        self.new_obj=categoryClass(self.new_win)    
-    
+        self.new_win = Toplevel(self.root)
+        self.new_obj = categoryClass(self.new_win)
+
     def product1(self):
-        self.new_win=Toplevel(self.root)
-        self.new_obj=Productclass(self.new_win)    
-           
+        self.new_win = Toplevel(self.root)
+        self.new_obj = Productclass(self.new_win)
+
     def vehicls(self):
-        self.new_win=Toplevel(self.root)
-        self.new_obj=vehicleClass(self.new_win)    
-           
+        self.new_win = Toplevel(self.root)
+        self.new_obj = vehicleClass(self.new_win)
+
     def bill(self):
-        self.new_win=Toplevel(self.root)
-        self.new_obj=billClass(self.new_win)
+        self.new_win = Toplevel(self.root)
+        self.new_obj = billClass(self.new_win)
 
     def payment(self):
-        self.new_win=Toplevel(self.root)
-        self.new_obj=paymentClass(self.new_win)
-    
+        self.new_win = Toplevel(self.root)
+        self.new_obj = paymentClass(self.new_win)
+
     def update_content(self):
-        con=sqlite3.connect(database=r'wsp.db')
-        cur=con.cursor()
+        con = sqlite3.connect(database=DB_FILE)
+        cur = con.cursor()
         try:
             cur.execute("select * from product")
-            product=cur.fetchall()
-            self.lbl_product.config(text=f"Total Product\n[ {str(len(product))} ]")
+            self.lbl_product.config(text=f"Total Products\n[ {len(cur.fetchall())} ]")
 
             cur.execute("select * from customer")
-            customerClass=cur.fetchall()
-            self.lbl_customerr.config(text=f"Total Customer\n[ {str(len(customerClass))} ]")
+            self.lbl_customerr.config(text=f"Total Customers\n[ {len(cur.fetchall())} ]")
 
             cur.execute("select * from category")
-            category=cur.fetchall()
-            self.lbl_category.config(text=f"Total Category\n[ {str(len(category))} ]")
+            self.lbl_category.config(text=f"Total Categories\n[ {len(cur.fetchall())} ]")
 
             cur.execute("select * from employee")
-            employee=cur.fetchall()
-            self.lbl_employee.config(text=f"Total Employees\n[ {str(len(employee))} ]")
+            self.lbl_employee.config(text=f"Total Employees\n[ {len(cur.fetchall())} ]")
 
             cur.execute("select * from vehicl")
-            vehicleClass=cur.fetchall()
-            self.lbl_vehicle.config(text=f"Total Vehicle\n[ {str(len(vehicleClass))} ]")
-           
+            self.lbl_vehicle.config(text=f"Total Vehicles\n[ {len(cur.fetchall())} ]")
+
             cur.execute("select * from bill")
-            billClass=cur.fetchall()
-            self.lbl_employee.config(text=f"Total Bills\n[ {str(len(billClass))} ]")
-
-           
+            self.lbl_bill.config(text=f"Total Bills\n[ {len(cur.fetchall())} ]")
         except Exception as ex:
-                messagebox.showerror("Error",f"Error due to : {str(ex)}",parent=self.root)
+            messagebox.showerror("Error", f"Error due to : {str(ex)}", parent=self.root)
+        finally:
+            con.close()
 
-    
-           
     def logout(self):
         self.root.destroy()
-        os.system("python login.py")     
-              
-        
-if __name__ =="__main__":
-    root=Tk()
-    obj=WSPS(root)
-    root.mainloop()
+        login_path = HERE / "login.py"
+        os.system(f'"{sys.executable}" "{login_path}" --tk')
+
+
+if __name__ == "__main__":
+    if "--tk" in sys.argv:
+        root = Tk()
+        obj = WSPS(root)
+        root.mainloop()
+    else:
+        from web_app import launch_web
+
+        launch_web("/dashboard")

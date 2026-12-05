@@ -385,6 +385,12 @@ async function loadAdminFeedback() {
   `).join("") || `<tr><td colspan="7">No customer feedback submitted yet</td></tr>`;
 }
 
-// Initial load
-loadStats();
+// Initial load (supports /dashboard#bills, /dashboard#employees, etc.)
+const initialHash = (window.location.hash || "").replace("#", "");
+const validTabs = ["overview", "employees", "customers", "categories", "products", "vehicles", "bills", "payments", "quotes", "feedback"];
+if (validTabs.includes(initialHash) && initialHash !== "overview") {
+  switchTab(initialHash);
+} else {
+  loadStats();
+}
 loadMobileInfo();

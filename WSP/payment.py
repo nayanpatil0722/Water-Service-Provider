@@ -1,18 +1,23 @@
-from tkinter import*
-from PIL import Image,ImageTk
-from tkinter import ttk,messagebox
+from tkinter import *
+from PIL import Image, ImageTk
+from tkinter import ttk, messagebox
+from pathlib import Path
 import sqlite3
 import qrcode
 import os
+import sys
 import tempfile
 
+DB_FILE = str(Path(__file__).resolve().parent / "wsp.db")
+
+
 class paymentClass:
-    def __init__(self,root):
-        self.root=root
+    def __init__(self, root):
+        self.root = root
         self.root.geometry("1100x500+220+130")
-        self.root.config(bg="white")
+        self.root.config(bg="#F4F9FE")
         self.root.focus_force()
-        self.root.title("Payment")
+        self.root.title("Water Service Provider - Payment")
         #=========================
         #  All variables======
         self.var_cou_id=StringVar()
@@ -30,37 +35,37 @@ class paymentClass:
         self.var_upi_id=StringVar()
 
         #=====title===
-        title=Label(self.root,text= " Payment",font=("goudy old style",15),bg="#0f4d7d",fg="white").place(x=50,y=20,width=1000)
+        title=Label(self.root,text= "Water Service Provider  •  Payment",font=("Segoe UI",15,"bold"),bg="#041630",fg="white").place(x=50,y=20,width=1000,height=38)
 
         #=====conetent======
         #====row1=====
-        lbl_couid=Label(self.root,text=" Cou ID",font=("goudy old style",15),bg="white").place(x=50,y=70)
-        lbl_name=Label(self.root,text=" Name ",font=("goudy old style",15),bg="white").place(x=350,y=70)
-        lbl_area=Label(self.root,text=" Area ",font=("goudy old style",15),bg="white").place(x=750,y=70)
+        lbl_couid=Label(self.root,text=" Cou ID",font=("Segoe UI",13,"bold"),bg="#F4F9FE",fg="#071E3D").place(x=50,y=75)
+        lbl_name=Label(self.root,text=" Name ",font=("Segoe UI",13,"bold"),bg="#F4F9FE",fg="#071E3D").place(x=350,y=75)
+        lbl_area=Label(self.root,text=" Area ",font=("Segoe UI",13,"bold"),bg="#F4F9FE",fg="#071E3D").place(x=750,y=75)
 
-        txt_couid=Entry(self.root,textvariable=self.var_cou_id,font=("goudy old style",15),bg="lightyellow").place(x=150,y=70,width=180)
-        txt_name=Entry(self.root,textvariable=self.var_name,font=("goudy old style",15),bg="lightyellow").place(x=500,y=70,width=180)
-        txt_area=Entry(self.root,textvariable=self.var_area,font=("goudy old style",15),bg="lightyellow").place(x=850,y=70,width=180)
+        txt_couid=Entry(self.root,textvariable=self.var_cou_id,font=("Segoe UI",13),bg="#FFFFFF").place(x=150,y=75,width=180)
+        txt_name=Entry(self.root,textvariable=self.var_name,font=("Segoe UI",13),bg="#FFFFFF").place(x=500,y=75,width=180)
+        txt_area=Entry(self.root,textvariable=self.var_area,font=("Segoe UI",13),bg="#FFFFFF").place(x=850,y=75,width=180)
 
         #=======row 2=======
-        lbl_date=Label(self.root,text=" Date",font=("goudy old style",15),bg="white").place(x=50,y=120)
-        lbl_amount=Label(self.root,text=" Amount",font=("goudy old style",15),bg="white").place(x=750,y=120)
+        lbl_date=Label(self.root,text=" Date",font=("Segoe UI",13,"bold"),bg="#F4F9FE",fg="#071E3D").place(x=50,y=125)
+        lbl_amount=Label(self.root,text=" Amount",font=("Segoe UI",13,"bold"),bg="#F4F9FE",fg="#071E3D").place(x=750,y=125)
 
-        txt_date=Entry(self.root,textvariable=self.var_date,font=("goudy old style",15),bg="lightyellow").place(x=150,y=120,width=180)
-        txt_amount=Entry(self.root,textvariable=self.var_amount,font=("goudy old style",15),bg="lightyellow").place(x=850,y=120,width=180)
+        txt_date=Entry(self.root,textvariable=self.var_date,font=("Segoe UI",13),bg="#FFFFFF").place(x=150,y=125,width=180)
+        txt_amount=Entry(self.root,textvariable=self.var_amount,font=("Segoe UI",13),bg="#FFFFFF").place(x=850,y=125,width=180)
 
         #=======row 3 =======
-        lbl_status=Label(self.root,text=" Status ",font=("goudy old style",15),bg="white").place(x=350,y=120)
+        lbl_status=Label(self.root,text=" Status ",font=("Segoe UI",13,"bold"),bg="#F4F9FE",fg="#071E3D").place(x=350,y=125)
 
-        cmb_status=ttk.Combobox (self.root,textvariable=self.var_status,values=("Unpaid","Paid"),state='readonly',justify=CENTER,font=("goudy old style",15))
-        cmb_status.place(x=500,y=120,width=180)
+        cmb_status=ttk.Combobox (self.root,textvariable=self.var_status,values=("Unpaid","Paid"),state='readonly',justify=CENTER,font=("Segoe UI",13))
+        cmb_status.place(x=500,y=125,width=180)
         cmb_status.current(0)
 
         #===payment mode buttons===
-        btn_qr=Button(self.root,text="QR Code Payment",command=self.qr_payment,font=("goudy old style",15),bg="#2196f3",fg="white",cursor="hand2").place(x=100,y=190,width=210,height=40)
-        btn_online=Button(self.root,text="Online Payment",command=self.online_payment,font=("goudy old style",15),bg="#4caf50",fg="white",cursor="hand2").place(x=340,y=190,width=210,height=40)
-        btn_clear=Button(self.root,text="Clear",command=self.clear,font=("goudy old style",15),bg="#607d8b",fg="white",cursor="hand2").place(x=600,y=190,width=210,height=40)
-        btn_back=Button(self.root,text="Back",command=self.back,font=("goudy old style",15),bg="#ff9800",fg="white",cursor="hand2").place(x=860,y=190,width=210,height=40)
+        btn_qr=Button(self.root,text="QR Code Payment",command=self.qr_payment,font=("Segoe UI",12,"bold"),bg="#0077C8",fg="white",bd=0,cursor="hand2").place(x=100,y=190,width=210,height=38)
+        btn_online=Button(self.root,text="Online Payment",command=self.online_payment,font=("Segoe UI",12,"bold"),bg="#16A34A",fg="white",bd=0,cursor="hand2").place(x=340,y=190,width=210,height=38)
+        btn_clear=Button(self.root,text="Clear",command=self.clear,font=("Segoe UI",12,"bold"),bg="#64748B",fg="white",bd=0,cursor="hand2").place(x=600,y=190,width=210,height=38)
+        btn_back=Button(self.root,text="Back",command=self.back,font=("Segoe UI",12,"bold"),bg="#041630",fg="white",bd=0,cursor="hand2").place(x=860,y=190,width=210,height=38)
 
         #===Payment Details===
 
@@ -99,7 +104,7 @@ class paymentClass:
     #==========================================================================================================================
 
     def show(self):
-      con=sqlite3.connect(database=r'wsp.db')
+      con=sqlite3.connect(database=DB_FILE)
       cur=con.cursor()
       try:
         cur.execute("select * from bill where status='Unpaid'")
@@ -133,7 +138,7 @@ class paymentClass:
         return True
 
     def mark_paid(self):
-        con=sqlite3.connect(database=r'wsp.db')
+        con=sqlite3.connect(database=DB_FILE)
         cur=con.cursor()
         try:
             cur.execute("Update bill set status=? where cou_id=?",(
@@ -174,7 +179,7 @@ class paymentClass:
         self.qr_win.config(bg="white")
         self.qr_win.focus_force()
 
-        Label(self.qr_win,text="Scan QR Code to Pay",font=("goudy old style",15,"bold"),bg="#0f4d7d",fg="white").pack(side=TOP,fill=X)
+        Label(self.qr_win,text="Scan QR Code to Pay",font=("Segoe UI",14,"bold"),bg="#041630",fg="white",pady=10).pack(side=TOP,fill=X)
         Label(self.qr_win,text=f"Amount: Rs.{self.var_amount.get()}",font=("goudy old style",15,"bold"),bg="white").pack(pady=10)
 
         qr_img=Image.open(tmp)
@@ -199,7 +204,7 @@ class paymentClass:
         self.online_win.config(bg="white")
         self.online_win.focus_force()
 
-        Label(self.online_win,text="Online Payment",font=("goudy old style",15,"bold"),bg="#0f4d7d",fg="white").pack(side=TOP,fill=X)
+        Label(self.online_win,text="Online Payment",font=("Segoe UI",14,"bold"),bg="#041630",fg="white",pady=10).pack(side=TOP,fill=X)
         Label(self.online_win,text=f"Amount: Rs.{self.var_amount.get()}",font=("goudy old style",15,"bold"),bg="white").pack(pady=10)
 
         #===Card Details===
@@ -258,7 +263,12 @@ class paymentClass:
 
 
 if __name__=="__main__":
+    if "--tk" in sys.argv:
+        root=Tk()
+        obj=paymentClass(root)
+        root.mainloop()
+    else:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from web_app import launch_web
 
-    root=Tk()
-    obj=paymentClass(root)
-    root.mainloop()
+        launch_web("/dashboard#payments")

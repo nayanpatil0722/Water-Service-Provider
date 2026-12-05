@@ -1,12 +1,17 @@
 from tkinter import*
-from PIL import Image,ImageTk
 from tkinter import ttk,messagebox
+from pathlib import Path
 import sqlite3
+import sys
+
+DB_FILE = str(Path(__file__).resolve().parent / "wsp.db")
+
 class vehicleClass:
     def __init__(self,root):
         self.root=root
+        self.root.title("Water Service Provider - Vehicles")
         self.root.geometry("1100x500+220+130")
-        self.root.config(bg="white")
+        self.root.config(bg="#F4F9FE")
         self.root.focus_force()
        
         self.var_vehicl_name=StringVar()
@@ -14,22 +19,22 @@ class vehicleClass:
         self.var_driver_name=StringVar()
        
        
-        title=Label(self.root,text="Vehicls Details",font=("goudy old style",15),bg="#0f4d7d",fg="white").place(x=10,y=10,width=1100,height=50)
+        title=Label(self.root,text="Water Service Provider  •  Vehicles Details",font=("Segoe UI",15,"bold"),bg="#041630",fg="white").place(x=10,y=10,width=1080,height=44)
  
-        lbl_vehicl_name=Label(self.root,text="Vehicls Name",font=("goudy old style",15),bg="white").place(x=50,y=150)
-        lbl_vehicl_no=Label(self.root,text="Vehicls No",font=("goudy old style",15),bg="white").place(x=50,y=200)
-        lbl_driver_name=Label(self.root,text="Driver Name",font=("goudy old style",15),bg="white").place(x=50,y=250)
+        lbl_vehicl_name=Label(self.root,text="Vehicle Name",font=("Segoe UI",13,"bold"),bg="#F4F9FE",fg="#071E3D").place(x=40,y=140)
+        lbl_vehicl_no=Label(self.root,text="Vehicle No",font=("Segoe UI",13,"bold"),bg="#F4F9FE",fg="#071E3D").place(x=40,y=190)
+        lbl_driver_name=Label(self.root,text="Driver Name",font=("Segoe UI",13,"bold"),bg="#F4F9FE",fg="#071E3D").place(x=40,y=240)
         
-        txt_vehicl_name=Entry(self.root,textvariable=self.var_vehicl_name,font=("goudy old style",15),bg="lightyellow").place(x=250,y=150,width=180)
-        txt_vehicl_no=Entry(self.root,textvariable=self.var_vehicl_no,font=("goudy old style",15),bg="lightyellow").place(x=250,y=200,width=180)
-        txt_driver_name=Entry (self.root,textvariable=self.var_driver_name,font=("goudy old style",15),bg="lightyellow").place(x=250,y=250,width=180)
+        txt_vehicl_name=Entry(self.root,textvariable=self.var_vehicl_name,font=("Segoe UI",13),bg="#FFFFFF").place(x=220,y=140,width=210)
+        txt_vehicl_no=Entry(self.root,textvariable=self.var_vehicl_no,font=("Segoe UI",13),bg="#FFFFFF").place(x=220,y=190,width=210)
+        txt_driver_name=Entry (self.root,textvariable=self.var_driver_name,font=("Segoe UI",13),bg="#FFFFFF").place(x=220,y=240,width=210)
         
         
-        btn_add=Button(self.root,text="Save",command=self.add,font=("goudy old style",15),bg="#2196f3",fg="white",cursor="hand2").place(x=50,y=305,width=110,height=28)
-        btn_update=Button(self.root,text="Update",command=self.update,font=("goudy old style",15),bg="#4caf50",fg="white",cursor="hand2").place(x=250,y=305,width=110,height=28)
-        btn_delete=Button(self.root,text="Delete",command=self.delete,font=("goudy old style",15),bg="#f44336",fg="white",cursor="hand2").place(x=50,y=350,width=110,height=28)
-        btn_clear=Button(self.root,text="Clear",command=self.clear,font=("goudy old style",15),bg="#607d8b",fg="white",cursor="hand2").place(x=250,y=350,width=110,height=28)
-        btn_back=Button(self.root,text="Back",command=self.back,font=("goudy old style",15),bg="#ff9800",fg="white",cursor="hand2").place(x=450,y=305,width=110,height=28)
+        btn_add=Button(self.root,text="Save",command=self.add,font=("Segoe UI",12,"bold"),bg="#0077C8",fg="white",bd=0,cursor="hand2").place(x=40,y=305,width=120,height=34)
+        btn_update=Button(self.root,text="Update",command=self.update,font=("Segoe UI",12,"bold"),bg="#16A34A",fg="white",bd=0,cursor="hand2").place(x=180,y=305,width=120,height=34)
+        btn_delete=Button(self.root,text="Delete",command=self.delete,font=("Segoe UI",12,"bold"),bg="#DC2626",fg="white",bd=0,cursor="hand2").place(x=40,y=355,width=120,height=34)
+        btn_clear=Button(self.root,text="Clear",command=self.clear,font=("Segoe UI",12,"bold"),bg="#64748B",fg="white",bd=0,cursor="hand2").place(x=180,y=355,width=120,height=34)
+        btn_back=Button(self.root,text="Back",command=self.back,font=("Segoe UI",12,"bold"),bg="#041630",fg="white",bd=0,cursor="hand2").place(x=320,y=305,width=120,height=34)
         
          #=========product detels
         
@@ -68,7 +73,7 @@ class vehicleClass:
         
         #=================================================================================================
     def add(self): 
-         con=sqlite3.connect(database=r'wsp.db')
+         con=sqlite3.connect(database=DB_FILE)
          cur=con.cursor()
          try:
           if self.var_vehicl_no.get()=="":
@@ -94,7 +99,7 @@ class vehicleClass:
          
          
     def show(self):
-      con=sqlite3.connect(database=r'wsp.db')
+      con=sqlite3.connect(database=DB_FILE)
       cur=con.cursor()
       try:
         cur.execute("select * from vehicl")
@@ -118,7 +123,7 @@ class vehicleClass:
         
            
     def update(self): 
-      con=sqlite3.connect(database=r'wsp.db')
+      con=sqlite3.connect(database=DB_FILE)
       cur=con.cursor()
       try:
           if self.var_vehicl_no.get()=="":
@@ -143,7 +148,7 @@ class vehicleClass:
          
     
     def delete(self):
-      con=sqlite3.connect(database=r'wsp.db')
+      con=sqlite3.connect(database=DB_FILE)
       cur=con.cursor()
       try:
           if self.var_vehicl_no.get()=="":
@@ -178,7 +183,12 @@ class vehicleClass:
               
         
 if __name__=="__main__":
-    
-   root=Tk()
-   obj=vehicleClass(root)
-   root.mainloop()           
+   if "--tk" in sys.argv:
+      root=Tk()
+      obj=vehicleClass(root)
+      root.mainloop()
+   else:
+      sys.path.insert(0, str(Path(__file__).resolve().parent))
+      from web_app import launch_web
+
+      launch_web("/dashboard#vehicles")           

@@ -1,12 +1,17 @@
 from tkinter import*
-from PIL import Image,ImageTk
 from tkinter import ttk,messagebox
+from pathlib import Path
 import sqlite3
+import sys
+
+DB_FILE = str(Path(__file__).resolve().parent / "wsp.db")
+
 class customerClass:
     def __init__(self,root):
         self.root=root
+        self.root.title("Water Service Provider - Customers")
         self.root.geometry("1100x500+220+130")
-        self.root.config(bg="white")
+        self.root.config(bg="#F4F9FE")
         self.root.focus_force()
         #=========================
         #  All variables======
@@ -23,54 +28,53 @@ class customerClass:
         self.var_city=StringVar()
        
         #====searchfram====
-        SearchFrame=LabelFrame(self.root,text="Search customer",font=("goudy old style",12,"bold"),bd=2,relief=RIDGE,bg="white")
-        SearchFrame.place(x=250,y=20,width=600,height=70)
+        SearchFrame=LabelFrame(self.root,text="Search Customer",font=("Segoe UI",11,"bold"),bd=1,relief=SOLID,bg="#FFFFFF",fg="#071E3D")
+        SearchFrame.place(x=250,y=18,width=600,height=68)
       #====options===
-        cmb_search=ttk.Combobox (SearchFrame,textvariable=self.var_searchby,values=("select","Email","Name","Contact"),state='readonly',justify=CENTER,font=("goudy old style",15))
+        cmb_search=ttk.Combobox (SearchFrame,textvariable=self.var_searchby,values=("select","Email","Name","Contact"),state='readonly',justify=CENTER,font=("Segoe UI",12))
         cmb_search.place(x=10,y=10,width=180)
         cmb_search.current(0)
         
-        txt_Search=Entry(SearchFrame,textvariable=self.var_searchtxt,font=("goudy old style",15),bg="lightyellow").place(x=200,y=10)
-        btn_Search=Button(SearchFrame,text="Search",command=self.search,font=("goudy old style",15),bg="#4caf50",fg="white").place(x=410,y=9,width=150,height=30)
+        txt_Search=Entry(SearchFrame,textvariable=self.var_searchtxt,font=("Segoe UI",12),bg="#F4F9FE").place(x=200,y=10,width=195)
+        btn_Search=Button(SearchFrame,text="Search",command=self.search,font=("Segoe UI",11,"bold"),bg="#0077C8",fg="white",bd=0,cursor="hand2").place(x=410,y=8,width=150,height=32)
         
         #=====title===
-        title=Label(self.root,text=" Customer Details",font=("goudy old style",15),bg="#0f4d7d",fg="white").place(x=50,y=100,width=1000)
+        title=Label(self.root,text="Water Service Provider  •  Customer Details",font=("Segoe UI",14,"bold"),bg="#041630",fg="white").place(x=50,y=98,width=1000,height=36)
         
         
         #=====conetent======
         #====row1=====
-        lbl_cuside=Label(self.root,text="Cus ID",font=("goudy old style",15),bg="white").place(x=50,y=150)
-        lbl_gender=Label(self.root,text="Gender",font=("goudy old style",15),bg="white").place(x=350,y=150)
-        lbl_contact=Label(self.root,text="Contact",font=("goudy old style",15),bg="white").place(x=750,y=150)
+        lbl_cuside=Label(self.root,text="Cus ID",font=("Segoe UI",12,"bold"),bg="#F4F9FE",fg="#071E3D").place(x=50,y=150)
+        lbl_gender=Label(self.root,text="Gender",font=("Segoe UI",12,"bold"),bg="#F4F9FE",fg="#071E3D").place(x=350,y=150)
+        lbl_contact=Label(self.root,text="Contact",font=("Segoe UI",12,"bold"),bg="#F4F9FE",fg="#071E3D").place(x=750,y=150)
         
-        txt_cusid=Entry(self.root,textvariable=self.var_cus_id,font=("goudy old style",15),bg="lightyellow").place(x=150,y=150,width=180)
-        txt_gender=Entry(self.root,textvariable=self.var_gender,font=("goudy old style",15),bg="white").place(x=500,y=150,width=180)
-        cmb_gender=ttk.Combobox (self.root,textvariable=self.var_gender,values=("select","Male","Female","Other"),state='readonly',justify=CENTER,font=("goudy old style",15))
+        txt_cusid=Entry(self.root,textvariable=self.var_cus_id,font=("Segoe UI",12),bg="#FFFFFF").place(x=150,y=150,width=180)
+        cmb_gender=ttk.Combobox (self.root,textvariable=self.var_gender,values=("select","Male","Female","Other"),state='readonly',justify=CENTER,font=("Segoe UI",12))
         cmb_gender.place(x=500,y=150,width=180)
         cmb_gender.current(0)
-        txt_contact=Entry(self.root,textvariable=self.var_contact,font=("goudy old style",15),bg="lightyellow").place(x=850,y=150,width=180)
+        txt_contact=Entry(self.root,textvariable=self.var_contact,font=("Segoe UI",12),bg="#FFFFFF").place(x=850,y=150,width=180)
         
         #=======row 2=======
-        lbl_name=Label(self.root,text="Name",font=("goudy old style",15),bg="white").place(x=50,y=190)
-        lbl_email=Label(self.root,text="Email",font=("goudy old style",15),bg="white").place(x=350,y=190)
-        lbl_area=Label(self.root,text="Area",font=("goudy old style",15),bg="white").place(x=750,y=190)
+        lbl_name=Label(self.root,text="Name",font=("Segoe UI",12,"bold"),bg="#F4F9FE",fg="#071E3D").place(x=50,y=190)
+        lbl_email=Label(self.root,text="Email",font=("Segoe UI",12,"bold"),bg="#F4F9FE",fg="#071E3D").place(x=350,y=190)
+        lbl_area=Label(self.root,text="Area",font=("Segoe UI",12,"bold"),bg="#F4F9FE",fg="#071E3D").place(x=750,y=190)
         
-        txt_name=Entry(self.root,textvariable=self.var_name,font=("goudy old style",15),bg="lightyellow").place(x=150,y=190,width=180)
-        txt_email=Entry(self.root,textvariable=self.var_email,font=("goudy old style",15),bg="lightyellow").place(x=500,y=190,width=180)
-        txt_area=Entry(self.root,textvariable=self.var_area,font=("goudy old style",15),bg="lightyellow").place(x=850,y=190,width=180)
+        txt_name=Entry(self.root,textvariable=self.var_name,font=("Segoe UI",12),bg="#FFFFFF").place(x=150,y=190,width=180)
+        txt_email=Entry(self.root,textvariable=self.var_email,font=("Segoe UI",12),bg="#FFFFFF").place(x=500,y=190,width=180)
+        txt_area=Entry(self.root,textvariable=self.var_area,font=("Segoe UI",12),bg="#FFFFFF").place(x=850,y=190,width=180)
         
         #=======row 3 =======
-        lbl_city=Label(self.root,text="City",font=("goudy old style",15),bg="white").place(x=50,y=230)
+        lbl_city=Label(self.root,text="City",font=("Segoe UI",12,"bold"),bg="#F4F9FE",fg="#071E3D").place(x=50,y=230)
         
-        txt_city=Entry(self.root,textvariable=self.var_city,font=("goudy old style",15),bg="lightyellow").place(x=150,y=230,width=180)
+        txt_city=Entry(self.root,textvariable=self.var_city,font=("Segoe UI",12),bg="#FFFFFF").place(x=150,y=230,width=180)
        
       
         #===buttons===
-        btn_add=Button(self.root,text="Save",command=self.add,font=("goudy old style",15),bg="#2196f3",fg="white",cursor="hand2").place(x=500,y=305,width=110,height=28)
-        btn_update=Button(self.root,text="Update",command=self.update,font=("goudy old style",15),bg="#4caf50",fg="white",cursor="hand2").place(x=620,y=305,width=110,height=28)
-        btn_delete=Button(self.root,text="Delete",command=self.delete,font=("goudy old style",15),bg="#f44336",fg="white",cursor="hand2").place(x=740,y=305,width=110,height=28)
-        btn_clear=Button(self.root,text="Clear",command=self.clear,font=("goudy old style",15),bg="#607d8b",fg="white",cursor="hand2").place(x=860,y=305,width=110,height=28)
-        btn_back=Button(self.root,text="Back",command=self.back,font=("goudy old style",15),bg="#ff9800",fg="white",cursor="hand2").place(x=50,y=305,width=110,height=28)
+        btn_add=Button(self.root,text="Save",command=self.add,font=("Segoe UI",11,"bold"),bg="#0077C8",fg="white",bd=0,cursor="hand2").place(x=500,y=305,width=110,height=32)
+        btn_update=Button(self.root,text="Update",command=self.update,font=("Segoe UI",11,"bold"),bg="#16A34A",fg="white",bd=0,cursor="hand2").place(x=620,y=305,width=110,height=32)
+        btn_delete=Button(self.root,text="Delete",command=self.delete,font=("Segoe UI",11,"bold"),bg="#DC2626",fg="white",bd=0,cursor="hand2").place(x=740,y=305,width=110,height=32)
+        btn_clear=Button(self.root,text="Clear",command=self.clear,font=("Segoe UI",11,"bold"),bg="#64748B",fg="white",bd=0,cursor="hand2").place(x=860,y=305,width=110,height=32)
+        btn_back=Button(self.root,text="Back",command=self.back,font=("Segoe UI",11,"bold"),bg="#041630",fg="white",bd=0,cursor="hand2").place(x=50,y=305,width=110,height=32)
         
         #===Customer Details===
         
@@ -112,7 +116,7 @@ class customerClass:
      #==========================================================================================================================   
     
     def add(self): 
-      con=sqlite3.connect(database=r'wsp.db')
+      con=sqlite3.connect(database=DB_FILE)
       cur=con.cursor()
       try:
           if self.var_cus_id.get()=="":
@@ -141,7 +145,7 @@ class customerClass:
          
          
     def show(self):
-      con=sqlite3.connect(database=r'wsp.db')
+      con=sqlite3.connect(database=DB_FILE)
       cur=con.cursor()
       try:
         cur.execute("select * from Customer")
@@ -170,7 +174,7 @@ class customerClass:
         
            
     def update(self): 
-      con=sqlite3.connect(database=r'wsp.db')
+      con=sqlite3.connect(database=DB_FILE)
       cur=con.cursor()
       try:
           if self.var_cus_id.get()=="":
@@ -199,7 +203,7 @@ class customerClass:
          
     
     def delete(self):
-      con=sqlite3.connect(database=r'wsp.db')
+      con=sqlite3.connect(database=DB_FILE)
       cur=con.cursor()
       try:
           if self.var_cus_id.get()=="":
@@ -234,7 +238,7 @@ class customerClass:
         self.show()
     
     def search(self):
-       con=sqlite3.connect(database=r'wsp.db')
+       con=sqlite3.connect(database=DB_FILE)
        cur=con.cursor()
        try:
            if self.var_searchby.get()=="Select":
@@ -253,7 +257,12 @@ class customerClass:
         messagebox.showerror("Error",f"Error due to : {str(ex)}",parent=self.root) 
         
 if __name__=="__main__":
-    
-   root=Tk()
-   obj=customerClass(root)
-   root.mainloop()    
+   if "--tk" in sys.argv:
+      root=Tk()
+      obj=customerClass(root)
+      root.mainloop()
+   else:
+      sys.path.insert(0, str(Path(__file__).resolve().parent))
+      from web_app import launch_web
+
+      launch_web("/dashboard#customers")    

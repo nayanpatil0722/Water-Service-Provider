@@ -1059,9 +1059,10 @@ def is_port_in_use(port):
         return s.connect_ex(("127.0.0.1", port)) == 0
 
 
-def run_server(port=8000, open_browser=True):
-    url = f"http://127.0.0.1:{port}/"
-    lan_url = f"http://{get_lan_ip()}:{port}/"
+def run_server(port=8000, open_browser=True, route="/"):
+    route = route if route.startswith("/") else "/" + route
+    url = f"http://127.0.0.1:{port}{route}"
+    lan_url = f"http://{get_lan_ip()}:{port}{route}"
     if is_port_in_use(port):
         print(f"Water Service Provider is already running at {url} (Mobile LAN: {lan_url})")
         if open_browser:
@@ -1081,7 +1082,11 @@ def run_server(port=8000, open_browser=True):
         server.server_close()
 
 
-if __name__ == "__main__":
+def launch_web(route="/"):
     port = int(os.environ.get("PORT", "8000"))
     no_browser = ("--no-browser" in sys.argv) or (os.environ.get("WSP_NO_BROWSER") == "1")
-    run_server(port, open_browser=not no_browser)
+    run_server(port, open_browser=not no_browser, route=route)
+
+
+if __name__ == "__main__":
+    launch_web("/")

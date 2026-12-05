@@ -1,12 +1,17 @@
 from tkinter import*
-from PIL import Image,ImageTk
 from tkinter import ttk,messagebox
+from pathlib import Path
 import sqlite3
+import sys
+
+DB_FILE = str(Path(__file__).resolve().parent / "wsp.db")
+
 class Productclass:
     def __init__(self,root):
         self.root=root
+        self.root.title("Water Service Provider - Products")
         self.root.geometry("1100x500+220+130")
-        self.root.config(bg="white")
+        self.root.config(bg="#F4F9FE")
         self.root.focus_force()
         #=================================
         self.var_searchby=StringVar()
@@ -24,48 +29,48 @@ class Productclass:
         self.var_qty=StringVar()
         self.var_status=StringVar()
        
-        product_Frame=Frame(self.root,bd=2,relief=RIDGE,bg="white")
+        product_Frame=Frame(self.root,bd=1,relief=SOLID,bg="#FFFFFF")
         product_Frame.place(x=10,y=10,width=450,height=480)
         #=====title=====
         
-        title=Label(product_Frame,text="Manage Product Details",font=("goudy old style",18),bg="#0f4d7d",fg="white").pack(side=TOP,fill=X)
+        title=Label(product_Frame,text="Water Service Provider  •  Products",font=("Segoe UI",14,"bold"),bg="#041630",fg="white",pady=8).pack(side=TOP,fill=X)
     
       #======column1
-        lbl_Category=Label(product_Frame,text="Category",font=("goudy old style",15),bg="white").place(x=30,y=60)
-        lbl_product_name=Label(product_Frame,text="Name",font=("goudy old style",15),bg="white").place(x=30,y=110)
-        lbl_Price=Label(product_Frame,text="Price",font=("goudy old style",15),bg="white").place(x=30,y=160)
-        lbl_qty=Label(product_Frame,text="Quantity",font=("goudy old style",15),bg="white").place(x=30,y=210)
-        lbl_Status=Label(product_Frame,text="Status",font=("goudy old style",15),bg="white").place(x=30,y=260)
+        lbl_Category=Label(product_Frame,text="Category",font=("Segoe UI",12,"bold"),bg="#FFFFFF",fg="#071E3D").place(x=30,y=65)
+        lbl_product_name=Label(product_Frame,text="Name",font=("Segoe UI",12,"bold"),bg="#FFFFFF",fg="#071E3D").place(x=30,y=115)
+        lbl_Price=Label(product_Frame,text="Price",font=("Segoe UI",12,"bold"),bg="#FFFFFF",fg="#071E3D").place(x=30,y=165)
+        lbl_qty=Label(product_Frame,text="Quantity",font=("Segoe UI",12,"bold"),bg="#FFFFFF",fg="#071E3D").place(x=30,y=215)
+        lbl_Status=Label(product_Frame,text="Status",font=("Segoe UI",12,"bold"),bg="#FFFFFF",fg="#071E3D").place(x=30,y=265)
          #======column2
-        cmb_cat=ttk.Combobox(product_Frame,textvariable=self.var_cat,values=self.cat_list,state='readonly',justify=CENTER,font=("goudy old style",15))
-        cmb_cat.place(x=150,y=60,width=200)
+        cmb_cat=ttk.Combobox(product_Frame,textvariable=self.var_cat,values=self.cat_list,state='readonly',justify=CENTER,font=("Segoe UI",12))
+        cmb_cat.place(x=150,y=65,width=230)
         cmb_cat.current(0)
         
-        txt_name=Entry(product_Frame,textvariable=self.var_name,font=("goudy old style",15),bg='lightyellow').place(x=150,y=110,width=200)
-        txt_price=Entry(product_Frame,textvariable=self.var_price,font=("goudy old style",15),bg='lightyellow').place(x=150,y=160,width=200)
-        txt_qty=Entry(product_Frame,textvariable=self.var_qty,font=("goudy old style",15),bg='lightyellow').place(x=150,y=210,width=200)
+        txt_name=Entry(product_Frame,textvariable=self.var_name,font=("Segoe UI",12),bg='#F4F9FE').place(x=150,y=115,width=230)
+        txt_price=Entry(product_Frame,textvariable=self.var_price,font=("Segoe UI",12),bg='#F4F9FE').place(x=150,y=165,width=230)
+        txt_qty=Entry(product_Frame,textvariable=self.var_qty,font=("Segoe UI",12),bg='#F4F9FE').place(x=150,y=215,width=230)
         
-        cmb_status=ttk.Combobox(product_Frame,textvariable=self.var_status,values=("Active","Inactive"),state='readonly',justify=CENTER,font=("goudy old style",15))
-        cmb_status.place(x=150,y=260,width=200)
+        cmb_status=ttk.Combobox(product_Frame,textvariable=self.var_status,values=("Active","Inactive"),state='readonly',justify=CENTER,font=("Segoe UI",12))
+        cmb_status.place(x=150,y=265,width=230)
         cmb_status.current(0)
         
        
         #===buttons===
-        btn_add=Button(product_Frame,text="Save",command=self.add,font=("goudy old style",15),bg="#2196f3",fg="white",cursor="hand2").place(x=10,y=350,width=100,height=40)
-        btn_update=Button(product_Frame,text="Update",command=self.update,font=("goudy old style",15),bg="#4caf50",fg="white",cursor="hand2").place(x=120,y=400,width=100,height=40)
-        btn_delete=Button(product_Frame,text="Delete",command=self.delete,font=("goudy old style",15),bg="#f44336",fg="white",cursor="hand2").place(x=230,y=400,width=100,height=40)
-        btn_clear=Button(product_Frame,text="Clear",command=self.clear,font=("goudy old style",15),bg="#607d8b",fg="white",cursor="hand2").place(x=340,y=350,width=100,height=40)
-        btn_back=Button(product_Frame,text="Back",command=self.back,font=("goudy old style",15),bg="#ff9800",fg="white",cursor="hand2").place(x=230,y=350,width=100,height=40)
+        btn_add=Button(product_Frame,text="Save",command=self.add,font=("Segoe UI",11,"bold"),bg="#0077C8",fg="white",bd=0,cursor="hand2").place(x=15,y=350,width=100,height=38)
+        btn_update=Button(product_Frame,text="Update",command=self.update,font=("Segoe UI",11,"bold"),bg="#16A34A",fg="white",bd=0,cursor="hand2").place(x=125,y=400,width=100,height=38)
+        btn_delete=Button(product_Frame,text="Delete",command=self.delete,font=("Segoe UI",11,"bold"),bg="#DC2626",fg="white",bd=0,cursor="hand2").place(x=235,y=400,width=100,height=38)
+        btn_clear=Button(product_Frame,text="Clear",command=self.clear,font=("Segoe UI",11,"bold"),bg="#64748B",fg="white",bd=0,cursor="hand2").place(x=335,y=350,width=100,height=38)
+        btn_back=Button(product_Frame,text="Back",command=self.back,font=("Segoe UI",11,"bold"),bg="#041630",fg="white",bd=0,cursor="hand2").place(x=235,y=350,width=90,height=38)
      #====searchfram====
-        SearchFrame=LabelFrame(self.root,text="Search Product",font=("goudy old style",12,"bold"),bd=2,relief=RIDGE,bg="white")
-        SearchFrame.place(x=480,y=10,width=600,height=80)
+        SearchFrame=LabelFrame(self.root,text="Search Product",font=("Segoe UI",11,"bold"),bd=1,relief=SOLID,bg="#FFFFFF",fg="#071E3D")
+        SearchFrame.place(x=480,y=10,width=600,height=78)
       #====options===
-        cmb_search=ttk.Combobox (SearchFrame,textvariable=self.var_searchby,values=("select","Category","Name"),state='readonly',justify=CENTER,font=("goudy old style",15))
-        cmb_search.place(x=10,y=10,width=180)
+        cmb_search=ttk.Combobox (SearchFrame,textvariable=self.var_searchby,values=("select","Category","Name"),state='readonly',justify=CENTER,font=("Segoe UI",12))
+        cmb_search.place(x=10,y=12,width=180)
         cmb_search.current(0)
         
-        txt_Search=Entry(SearchFrame,textvariable=self.var_searchtxt,font=("goudy old style",15),bg="lightyellow").place(x=200,y=10)
-        btn_Search=Button(SearchFrame,text="Search",command=self.search,font=("goudy old style",15),bg="#4caf50",fg="white").place(x=410,y=9,width=150,height=30)
+        txt_Search=Entry(SearchFrame,textvariable=self.var_searchtxt,font=("Segoe UI",12),bg="#F4F9FE").place(x=200,y=12,width=195)
+        btn_Search=Button(SearchFrame,text="Search",command=self.search,font=("Segoe UI",11,"bold"),bg="#0077C8",fg="white",bd=0,cursor="hand2").place(x=410,y=10,width=150,height=32)
         
      #=========product detels
         
@@ -107,7 +112,7 @@ class Productclass:
     def fetch_cat_cust(self):
       self.cat_list.append("Empty")
       self.cust_list.append("Empty")
-      con=sqlite3.connect(database=r'wsp.db')
+      con=sqlite3.connect(database=DB_FILE)
       cur=con.cursor()
       try: 
         cur.execute("Select name from Category")
@@ -136,7 +141,7 @@ class Productclass:
     
     
     def add(self): 
-      con=sqlite3.connect(database=r'wsp.db')
+      con=sqlite3.connect(database=DB_FILE)
       cur=con.cursor()    
       try:
           if self.var_cat.get()=="Select" or self.var_cat.get()=="Empty" or self.var_cust.get()=="Select"or self.var_name.get()=="":
@@ -161,7 +166,7 @@ class Productclass:
         messagebox.showerror("Error",f"Error due to : {str(ex)}",parent=self.root)  
         
     def show(self):
-      con=sqlite3.connect(database=r'wsp.db')
+      con=sqlite3.connect(database=DB_FILE)
       cur=con.cursor()
       try:
         cur.execute("select * from product")
@@ -186,7 +191,7 @@ class Productclass:
         self.var_status.set(row[5]),
         
     def update(self): 
-      con=sqlite3.connect(database=r'wsp.db')
+      con=sqlite3.connect(database=DB_FILE)
       cur=con.cursor()
       try:
           if self.var_pid.get()=="":
@@ -214,7 +219,7 @@ class Productclass:
          
     
     def delete(self):
-      con=sqlite3.connect(database=r'wsp.db')
+      con=sqlite3.connect(database=DB_FILE)
       cur=con.cursor()
       try:
           if self.var_pid.get()=="":
@@ -253,7 +258,7 @@ class Productclass:
                                      
     
     def search(self):
-        con=sqlite3.connect(database=r'wsp.db')
+        con=sqlite3.connect(database=DB_FILE)
         cur=con.cursor()
         try:
           if self.var_searchby.get()=="Select":
@@ -275,6 +280,12 @@ class Productclass:
     
          
 if __name__ =="__main__":
-    root=Tk()
-    obj=Productclass(root)
-    root.mainloop()
+    if "--tk" in sys.argv:
+        root=Tk()
+        obj=Productclass(root)
+        root.mainloop()
+    else:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from web_app import launch_web
+
+        launch_web("/dashboard#products")

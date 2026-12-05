@@ -1,12 +1,17 @@
 from tkinter import*
-from PIL import Image,ImageTk
 from tkinter import ttk,messagebox
+from pathlib import Path
 import sqlite3
+import sys
+
+DB_FILE = str(Path(__file__).resolve().parent / "wsp.db")
+
 class categoryClass:
     def __init__(self,root):
         self.root=root
+        self.root.title("Water Service Provider - Categories")
         self.root.geometry("1100x500+220+130")
-        self.root.config(bg="white")
+        self.root.config(bg="#F4F9FE")
         self.root.focus_force()
         
         #============================vareables
@@ -14,15 +19,15 @@ class categoryClass:
         self.var_name=StringVar()
         
      #===================title====================   
-        lbl_title=Label(self.root,text="Manage Product Company Brand",font=("goudy old style",20,"bold"),bg="#0f4d7d",fg="white").place(x=50,y=10,width=1000,height=40)   
+        lbl_title=Label(self.root,text="Water Service Provider  •  Manage Product Brand",font=("Segoe UI",16,"bold"),bg="#041630",fg="white").place(x=50,y=15,width=1000,height=42)   
         
-        lbl_name=Label(self.root,text="Enter Brand Name ",font=("goudy old style",30,"bold"),bg="white",).place(x=360,y=100)   
-        txt_name=Entry(self.root,textvariable=self.var_name,font=("goudy old style",18,),bg="lightyellow").place(x=360,y=170,width=300)
+        lbl_name=Label(self.root,text="Enter Brand Name ",font=("Segoe UI",22,"bold"),bg="#F4F9FE",fg="#071E3D").place(x=360,y=95)   
+        txt_name=Entry(self.root,textvariable=self.var_name,font=("Segoe UI",16),bg="#FFFFFF").place(x=360,y=160,width=360,height=38)
 
            
-        btn_add=Button(self.root,text="Add",command=self.add,font=("goudy old style",15,),bg="#4caf50",fg="white",cursor="hand2").place(x=360,y=240,width=150,height=30)   
-        btn_delete=Button(self.root,text="Delete",command=self.delete,font=("goudy old style",15,),bg="red",fg="white",cursor="hand2").place(x=520,y=240,width=150,height=30)
-        btn_back=Button(self.root,text="Back",command=self.back,font=("goudy old style",15,),bg="#ff9800",fg="white",cursor="hand2").place(x=680,y=240,width=150,height=30)
+        btn_add=Button(self.root,text="Add",command=self.add,font=("Segoe UI",13,"bold"),bg="#0077C8",fg="white",bd=0,cursor="hand2").place(x=360,y=230,width=130,height=36)   
+        btn_delete=Button(self.root,text="Delete",command=self.delete,font=("Segoe UI",13,"bold"),bg="#DC2626",fg="white",bd=0,cursor="hand2").place(x=505,y=230,width=130,height=36)
+        btn_back=Button(self.root,text="Back",command=self.back,font=("Segoe UI",13,"bold"),bg="#041630",fg="white",bd=0,cursor="hand2").place(x=650,y=230,width=130,height=36)
 
 #== categroy Details===
         
@@ -52,7 +57,7 @@ class categoryClass:
      #==============================================================================================
      
     def add(self): 
-      con=sqlite3.connect(database=r'wsp.db')
+      con=sqlite3.connect(database=DB_FILE)
       cur=con.cursor()
       try:
           if self.var_name.get()=="":
@@ -71,7 +76,7 @@ class categoryClass:
         messagebox.showerror("Error",f"Error due to : {str(ex)}",parent=self.root)  
     
     def show(self):
-      con=sqlite3.connect(database=r'wsp.db')
+      con=sqlite3.connect(database=DB_FILE)
       cur=con.cursor()
       try:
         cur.execute("select * from category")
@@ -96,7 +101,7 @@ class categoryClass:
         self.root.destroy()
 
     def delete(self):
-      con=sqlite3.connect(database=r'wsp.db')
+      con=sqlite3.connect(database=DB_FILE)
       cur=con.cursor()
       try:
           if self.var_cat_id.get()=="":
@@ -121,7 +126,13 @@ class categoryClass:
        
     
         
-if __name__=="__main__":  
-   root=Tk()
-   obj=categoryClass(root)
-   root.mainloop()    
+if __name__=="__main__":
+   if "--tk" in sys.argv:
+      root=Tk()
+      obj=categoryClass(root)
+      root.mainloop()
+   else:
+      sys.path.insert(0, str(Path(__file__).resolve().parent))
+      from web_app import launch_web
+
+      launch_web("/dashboard#categories")    

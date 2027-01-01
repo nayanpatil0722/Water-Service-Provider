@@ -1,5 +1,7 @@
 # Water Service Provider (WSP)
 
+**🌐 Live Website:** [https://nayanpatil0722.github.io/Water-Service-Provider/](https://nayanpatil0722.github.io/Water-Service-Provider/)
+
 A full-stack drinking water supply, RO purification, fleet delivery, smart billing, and QR/Online payment web application featuring an **Ocean-Blue & iOS Liquid Glass** UI.
 
 ## Features
